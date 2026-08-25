@@ -1,0 +1,197 @@
+{
+  "seo": {
+    "title": "余国栋｜AIGC执行导演作品集",
+    "description": "余国栋的 AIGC 叙事短剧、视觉生成、角色设定与场景设计作品集。"
+  },
+  "identity": {
+    "name": "余国栋",
+    "englishName": "YU GUODONG",
+    "role": "AIGC EXECUTIVE DIRECTOR / TEAM LEAD",
+    "portfolioLabel": "PORTFOLIO",
+    "year": "2026"
+  },
+  "navigation": {
+    "home": "首页",
+    "about": "关于我",
+    "projects": "项目作品",
+    "experience": "经历",
+    "contact": "联系"
+  },
+  "transitions": {
+    "accessibilityLabel": "页面故障动态效果"
+  },
+  "home": {
+    "titleLine1": "AIGC执行导演",
+    "titleLine2": "生成式影像视觉叙事",
+    "description": "AIGC执行导演，专注生成式影像的视觉开发、镜头叙事与制作统筹。",
+    "cta": "查看作品",
+    "baseImage": "/assets/home/base.png",
+    "revealImage": "/assets/home/reveal.png",
+    "baseImageAlt": "暗色枯木横向特写，作为生成前的视觉状态。",
+    "revealImageAlt": "同一枯木被花草覆盖，作为生成后的视觉状态。",
+    "imagePosition": "50% 50%",
+    "mobileImagePosition": "50% 50%",
+    "revealHint": "移动指针，揭示生成后的影像"
+  },
+  "projects": {
+    "eyebrow": "01 / Selected Works",
+    "title": "作品",
+    "descriptionPrefix": "共",
+    "descriptionSuffix": "个 AIGC 叙事项目，持续更新人物、场景与动态影像作品。",
+    "detailLink": "项目详情",
+    "watchLink": "观看全集"
+  },
+  "about": {
+    "eyebrow": "02 / About",
+    "titleLine1": "余国栋",
+    "titleLine2": "AIGC执行导演",
+    "lead": "AIGC执行导演 / 组长，具备视觉传达与环境设计的复合专业背景。",
+    "body": "现负责拆解创意需求、制定生成方向、统筹组内任务分配，并跟进画面质量、叙事节奏与交付节点。在项目执行中协调生成、剪辑、视觉参考和反馈修改，推动创意概念转化为可落地的视觉内容。",
+    "facts": [
+      {
+        "label": "所在地",
+        "value": "浙江 · 杭州"
+      },
+      {
+        "label": "当前职位",
+        "value": "AIGC执行导演 / 组长"
+      },
+      {
+        "label": "专业背景",
+        "value": "艺术设计（环境设计）硕士 / 视觉传达设计本科"
+      },
+      {
+        "label": "其他能力",
+        "value": "CET-4 / 普通话二级甲等 / C1、D 驾驶证"
+      }
+    ],
+    "skillsEyebrow": "Practice",
+    "skillsTitle": "专业技能",
+    "skillsDescription": "覆盖 AIGC 视觉生产、内容执行、设计软件与空间渲染表达。",
+    "skills": [
+      {
+        "number": "01",
+        "title": "AI工具流",
+        "description": "ChatGPT、DeepSeek、NanoBanana、Midjourney、Stable Diffusion、即梦、可灵"
+      },
+      {
+        "number": "02",
+        "title": "内容执行",
+        "description": "提示词拆解、分镜理解、画面迭代、素材整理、PPT 与方案文本"
+      },
+      {
+        "number": "03",
+        "title": "设计软件",
+        "description": "Photoshop、Illustrator、InDesign、SketchUp、3D Max、AutoCAD"
+      },
+      {
+        "number": "04",
+        "title": "渲染表达",
+        "description": "D5、Enscape、Lumion、ArcGIS"
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "03 / Experience",
+    "title": "经历",
+    "description": "从设计专业背景到 AIGC 影像生产，持续参与视觉开发、项目执行与团队协作。",
+    "workLabel": "Work Experience",
+    "work": [
+      {
+        "period": "2026.04.01 — 至今",
+        "title": "杭州云爻文化科技有限公司",
+        "subtitle": "AIGC执行导演 / 组长",
+        "description": "从 AIGC 生成岗位开始参与项目制作，负责生成素材测试、视觉风格探索和画面迭代；后升任执行导演 / 组长，负责创意需求拆解、生成方向制定、组内任务分配，以及画面质量、节奏和交付节点跟进。项目执行中协调生成、剪辑、视觉参考与反馈修改。"
+      },
+      {
+        "period": "2023.11 — 2024.03",
+        "title": "武汉美构设计顾问有限公司",
+        "subtitle": "方案设计师助理",
+        "description": "协助主创设计师完成客户沟通、需求分析和现场测量，绘制方案平面图；负责与效果图公司对接，传达设计意图并监督成图质量，保障多个景观项目的方案进度与效果。"
+      }
+    ],
+    "projectLabel": "Project Experience",
+    "projectItems": [
+      {
+        "period": "视觉生成与分镜素材执行",
+        "title": "AIGC视觉生成作品集",
+        "subtitle": "",
+        "description": "围绕古风仙侠、奇幻场景、现代城市、办公空间和角色设定完成多组 AI 视觉生成，覆盖场景气氛、人物三视图、空间概念与风格测试；能够根据故事调性和镜头需求整理参考、拆解提示词并迭代画面。"
+      },
+      {
+        "period": "景观规划师",
+        "title": "河南工业大学一站式学生社区",
+        "subtitle": "勤园社区更新设计",
+        "description": "负责建筑外立面更新及外部广场景观设计，完成概念方案、效果图渲染和施工大样图配合，项目成功落地。"
+      },
+      {
+        "period": "普查团队组长",
+        "title": "洛宁和嵩县旅游资源普查",
+        "subtitle": "",
+        "description": "带领 9 人团队完成乡镇调研、数据采集、影像记录与资源录入，为地方旅游资源开发提供数据支撑。"
+      }
+    ],
+    "educationLabel": "Education",
+    "education": [
+      {
+        "period": "2022.09 — 2025.07",
+        "title": "河南工业大学",
+        "subtitle": "",
+        "description": "硕士阶段 · 艺术设计（环境设计方向）"
+      },
+      {
+        "period": "2018.09 — 2022.07",
+        "title": "洛阳师范学院",
+        "subtitle": "",
+        "description": "本科阶段 · 视觉传达设计"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "04 / Contact",
+    "title": "保持联系",
+    "description": "如需项目合作或工作交流，可通过电话或邮箱联系。",
+    "phoneLabel": "电话",
+    "phone": "16638740959",
+    "phoneDisplay": "166 3874 0959",
+    "emailLabel": "邮箱",
+    "email": "1392816092@qq.com",
+    "locationLabel": "所在地",
+    "location": "浙江 · 杭州",
+    "homeLink": "返回首页"
+  },
+  "projectDetail": {
+    "backLink": "返回作品集",
+    "topbarLabel": "YU GUODONG / AIGC PORTFOLIO",
+    "formatLabel": "项目形式",
+    "roleLabel": "创作职责",
+    "toolsLabel": "使用工具",
+    "missingValue": "内容待补充",
+    "trailerLink": "观看预告片",
+    "watchLink": "观看全集",
+    "trailerEyebrow": "Moving Image",
+    "trailerTitle": "预告片",
+    "stillsEyebrow": "Selected Frames",
+    "stillsTitle": "剧照",
+    "charactersEyebrow": "Character Development",
+    "charactersTitle": "人物设定",
+    "scenesEyebrow": "World Building",
+    "scenesTitle": "场景设定",
+    "notesEyebrow": "Project Notes",
+    "notesTitle": "创作说明",
+    "missingNotesTitle": "创作说明待补充",
+    "missingNotes": "这里将用于介绍项目灵感、视觉方向、生成流程以及你在项目中承担的具体工作。",
+    "previousLink": "上一个项目",
+    "nextLink": "下一个项目",
+    "closeLightbox": "关闭",
+    "notFound": "没有找到这个项目。",
+    "notFoundLink": "返回项目作品",
+    "loadingProject": "正在加载项目……",
+    "loadingProjects": "正在加载作品……"
+  },
+  "footer": {
+    "copyright": "© {year} YU GUODONG",
+    "adminLink": "后台管理",
+    "portfolio": "AIGC PORTFOLIO"
+  }
+}

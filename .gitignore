@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+.vercel
+.tools
+ui-qa
+uploads
+*.local
+*.log
+*.bak
+.env
+.env.*
+!.env.example
+portfolio-*-preview.png
+.DS_Store

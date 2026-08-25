@@ -1,0 +1,442 @@
+[
+  {
+    "slug": "reform-world",
+    "title": "穿书后不做甜妹，带冷面域主革新书中世界",
+    "category": "穿越 · 科幻",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/reform-world/cover.jpg",
+    "trailer": "/media/%E7%A9%BF%E4%B9%A6%E5%90%8E%E4%B8%8D%E5%81%9A%E7%94%9C%E5%A6%B9%EF%BC%8C%E5%B8%A6%E5%86%B7%E9%9D%A2%E5%9F%9F%E4%B8%BB%E9%9D%A9%E6%96%B0%E4%B9%A6%E4%B8%AD%E4%B8%96%E7%95%8C/trailer.mp4",
+    "watchUrl": "https://www.douyin.com/jingxuan/search/%E7%A9%BF%E4%B9%A6%E5%90%8E%E4%B8%8D%E5%81%9A%E7%94%9C%E5%A6%B9?aid=186a7c97-6c55-4610-9458-7e428b2430fa&type=general",
+    "synopsis": "工科男夏天穿越进霸总甜宠小说，成了柔弱女主。系统要求他攻略男主顾夜寒赚取100万攻略值，才能回家并解锁修仙奖励。夏天不按套路出牌，用聊三国、撸烧烤的方式与顾夜寒结交，竟被引为知己。随着交往深入，夏天发现世界被“天穹议会”用精神奶嘴和科技垄断控制。顾夜寒竟是一位隐藏的“同志”，试图从内部改变世界。两人联手创立“火种源科技公司”，表面开发VR游戏《第二人生：凡人》，实则用修仙世界设定让玩家亲身体验阶级压迫，在游戏中觉醒反抗意识。面对天穹议会的打压，夏天成功突破灵气技术实现自我造血。当攻略值达到解锁“原始世界真相”的条件时，夏天最终选择放弃回家，留在这个世界继续革命事业。",
+    "stills": [
+      {
+        "src": "/assets/projects/reform-world/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/reform-world/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/reform-world/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/reform-world/characters/01.jpg",
+        "label": "顾夜寒"
+      },
+      {
+        "src": "/assets/projects/reform-world/characters/02.jpg",
+        "label": "夏天"
+      },
+      {
+        "src": "/assets/projects/reform-world/characters/03.jpg",
+        "label": "宋若雪"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/reform-world/scenes/01.jpg",
+        "label": "顾氏集团"
+      },
+      {
+        "src": "/assets/projects/reform-world/scenes/02.jpg",
+        "label": "火种工厂 · 作战室"
+      },
+      {
+        "src": "/assets/projects/reform-world/scenes/03.jpg",
+        "label": "夏家别墅"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.370Z"
+  },
+  {
+    "slug": "dayin",
+    "title": "大胤狂婿",
+    "category": "古装 · 权谋",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/dayin/cover.jpg",
+    "trailer": "/media/%E5%A4%A7%E8%83%A4%E7%8B%82%E5%A9%BF/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/FGhqPZTXP6A/",
+    "synopsis": "大胤末年，开国皇帝萧烈为扶持孱弱皇孙，大肆清洗功臣。入赘镇国公府三年、受尽轻视的赘婿江野，在岳父苏定山被诬谋反、满门将斩之际，冒死擂响登天鼓，金殿直言朝局，又于法场揭开惊人身世——他竟是早逝太子萧昭流落民间的亲生骨肉。自此，江野凭医武双绝与过人谋略，识毒破局、反杀死士、扳倒东宫、收服镇北强藩、平息瘟疫与弑君之乱，最终被立为皇太孙。面对唾手可得的皇权，他却以医者之心整顿朝政、推行惠民新政，在治好这座江山后选择功成身退，与苏挽归隐药庐。",
+    "stills": [
+      {
+        "src": "/assets/projects/dayin/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/dayin/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/dayin/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/dayin/characters/01.jpg",
+        "label": "江野"
+      },
+      {
+        "src": "/assets/projects/dayin/characters/02.jpg",
+        "label": "苏挽"
+      },
+      {
+        "src": "/assets/projects/dayin/characters/03.jpg",
+        "label": "太祖"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/dayin/scenes/01.jpg",
+        "label": "镇国公府喜堂"
+      },
+      {
+        "src": "/assets/projects/dayin/scenes/02.jpg",
+        "label": "金殿"
+      },
+      {
+        "src": "/assets/projects/dayin/scenes/03.jpg",
+        "label": "城南 · 清虚观"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "tianyuan",
+    "title": "天渊帝尊之这个大师兄不太正经",
+    "category": "玄幻 · 喜剧",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/tianyuan/cover.jpg",
+    "trailer": "/media/%E5%A4%A9%E6%B8%8A%E5%B8%9D%E5%B0%8A%E4%B9%8B%E8%BF%99%E4%B8%AA%E5%A4%A7%E5%B8%88%E5%85%84%E4%B8%8D%E5%A4%AA%E6%AD%A3%E7%BB%8F/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/__nMadtj4YM/",
+    "synopsis": "太墟宗首席弟子陆小川，身负混沌大道圣体，却因体内“混沌黑洞”吞噬灵力，十年困在炼气境，只能靠“知识付费”、收挑战金、接各种活来搞钱喂养黑洞，低调自保。外人眼里他懒惰贪财，新入门的公主苍灵儿更把他当骗子。但在一次次危机中，她发现这位看似不正经的“大师兄”其实深藏不露：能点破修炼瓶颈、打败强敌，还能守护宗门。面对外部势力的不断施压，陆小川被迫一次次出手，一边继续插科打诨收灵石，一边暗中把太墟宗推向北荒巅峰。",
+    "stills": [
+      {
+        "src": "/assets/projects/tianyuan/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/tianyuan/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/tianyuan/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/tianyuan/characters/01.jpg",
+        "label": "陆小川"
+      },
+      {
+        "src": "/assets/projects/tianyuan/characters/02.jpg",
+        "label": "苍灵儿"
+      },
+      {
+        "src": "/assets/projects/tianyuan/characters/03.jpg",
+        "label": "柳妖妖"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/tianyuan/scenes/01.jpg",
+        "label": "太墟宗"
+      },
+      {
+        "src": "/assets/projects/tianyuan/scenes/02.jpg",
+        "label": "演武台"
+      },
+      {
+        "src": "/assets/projects/tianyuan/scenes/03.jpg",
+        "label": "北荒秘境"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "save-her",
+    "title": "她不爱我，我偏要救她",
+    "category": "现实 · 重生",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/save-her/cover.jpg",
+    "trailer": "/media/%E5%A5%B9%E4%B8%8D%E7%88%B1%E6%88%91%EF%BC%8C%E6%88%91%E5%81%8F%E8%A6%81%E6%95%91%E5%A5%B9/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/NvPPpslLJMI/",
+    "synopsis": "会计苏念重生回到母亲被骗前夕。前世，母亲王秀珍偏心儿子，轻信“干儿子”周伟，把积蓄、抚恤金和老房子一步步交出去，最后落魄离世，临终仍怨苏念。重来一次，苏念明知母亲不信她、弟弟也被人利用，仍选择用合法证据阻止骗局。她查批号、流水、登记信息，联手反诈民警追出诈骗团伙资金链。最终周伟落网，部分案款追回，母亲也终于看清真相。结局没有强行和解，只剩母女在笨拙修补中继续生活。",
+    "stills": [
+      {
+        "src": "/assets/projects/save-her/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/save-her/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/save-her/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/save-her/characters/01.jpg",
+        "label": "苏念"
+      },
+      {
+        "src": "/assets/projects/save-her/characters/02.jpg",
+        "label": "王秀珍"
+      },
+      {
+        "src": "/assets/projects/save-her/characters/03.jpg",
+        "label": "周伟"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/save-her/scenes/01.jpg",
+        "label": "老房子"
+      },
+      {
+        "src": "/assets/projects/save-her/scenes/02.jpg",
+        "label": "反诈中心"
+      },
+      {
+        "src": "/assets/projects/save-her/scenes/03.jpg",
+        "label": "银行大厅"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "wedding",
+    "title": "婚礼当天我改嫁百万摄影师",
+    "category": "都市 · 情感",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/wedding/cover.jpg",
+    "trailer": "/media/%E5%A9%9A%E7%A4%BC%E5%BD%93%E5%A4%A9%E6%88%91%E6%94%B9%E5%AB%81%E7%99%BE%E4%B8%87%E6%91%84%E5%BD%B1%E5%B8%88/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/1-g9asY6q64/",
+    "synopsis": "女主林知夏，婚礼当天被未婚夫周砚当众悔婚。周砚临时宣布要娶林晚晚，还把婚礼费用、酒店赔偿、亲戚脸面全推到林知夏身上。女主被逼到台上无法下场时，站在角落拍照的婚礼摄影师顾沉，拿着相机走上台，替她接住全场羞辱。",
+    "stills": [
+      {
+        "src": "/assets/projects/wedding/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/wedding/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/wedding/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/wedding/characters/01.jpg",
+        "label": "顾沉"
+      },
+      {
+        "src": "/assets/projects/wedding/characters/02.jpg",
+        "label": "林知夏"
+      },
+      {
+        "src": "/assets/projects/wedding/characters/03.jpg",
+        "label": "林晚晚"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/wedding/scenes/01.jpg",
+        "label": "婚礼宴会厅"
+      },
+      {
+        "src": "/assets/projects/wedding/scenes/02.jpg",
+        "label": "摄影工作室"
+      },
+      {
+        "src": "/assets/projects/wedding/scenes/03.jpg",
+        "label": "城市天台"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "apocalypse",
+    "title": "开局天灾我囤万亿物资当统帅",
+    "category": "末世 · 动作",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/apocalypse/cover.jpg",
+    "trailer": "/media/%E5%BC%80%E5%B1%80%E5%A4%A9%E7%81%BE%E6%88%91%E5%9B%A4%E4%B8%87%E4%BA%BF%E7%89%A9%E8%B5%84%E5%BD%93%E7%BB%9F%E5%B8%85/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/GEz16LziBSg/",
+    "synopsis": "2033年，超强台风将至，众人浑然不觉。重生归来的周辰，带着上一世被兄弟张力、女友苏软软背叛惨死的恨意，觉醒空间异能，倾尽家财疯狂囤积物资，将仇人尽数诱困在樱花小区。台风肆虐、极寒降临，周辰在安全屋中安稳度日，冷眼旁观仇敌在绝境中挣扎互残。极热时代，他剿匪救兵、杀伐果断，遭光明帮偷袭后暴怒复仇，血洗仇敌立威末世。预知大地震将至，周辰携伙伴与物资驾机离去，以铁血狠辣，开启横扫末日的传奇之路。",
+    "stills": [
+      {
+        "src": "/assets/projects/apocalypse/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/apocalypse/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/apocalypse/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/apocalypse/characters/01.jpg",
+        "label": "周辰"
+      },
+      {
+        "src": "/assets/projects/apocalypse/characters/02.jpg",
+        "label": "货车司机"
+      },
+      {
+        "src": "/assets/projects/apocalypse/characters/03.jpg",
+        "label": "保安老孙"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/apocalypse/scenes/01.jpg",
+        "label": "樱花小区"
+      },
+      {
+        "src": "/assets/projects/apocalypse/scenes/02.jpg",
+        "label": "地下仓库"
+      },
+      {
+        "src": "/assets/projects/apocalypse/scenes/03.jpg",
+        "label": "极寒街区"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "healer-bride",
+    "title": "新婚当日，我以医术唤醒沉睡娇妻",
+    "category": "都市 · 神医",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/healer-bride/cover.jpg",
+    "trailer": "/media/%E6%96%B0%E5%A9%9A%E5%BD%93%E6%97%A5%EF%BC%8C%E6%88%91%E4%BB%A5%E5%8C%BB%E6%9C%AF%E5%94%A4%E9%86%92%E6%B2%89%E7%9D%A1%E5%A8%87%E5%A6%BB/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/1-2_b9ibAWk/",
+    "synopsis": "夏凡身怀至尊不凡血脉，不幸遭养父母刻意算计，蒙冤身陷牢狱。机缘之下，他偶遇隐世医道前辈，承袭药皇传承，修成高超医术与过人修为。归来本想安分度日，却被强行安排迎娶常年沉睡的江城女总裁韩君瑶。大婚之际夏凡以独门神针唤醒爱人，凭自身胸襟与实力，赢得江城各界名流敬重。",
+    "stills": [
+      {
+        "src": "/assets/projects/healer-bride/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/healer-bride/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/healer-bride/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/healer-bride/characters/01.jpg",
+        "label": "夏凡"
+      },
+      {
+        "src": "/assets/projects/healer-bride/characters/02.jpg",
+        "label": "韩君瑶"
+      },
+      {
+        "src": "/assets/projects/healer-bride/characters/03.jpg",
+        "label": "夏乾坤"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/healer-bride/scenes/01.jpg",
+        "label": "韩家婚房"
+      },
+      {
+        "src": "/assets/projects/healer-bride/scenes/02.jpg",
+        "label": "江城医院"
+      },
+      {
+        "src": "/assets/projects/healer-bride/scenes/03.jpg",
+        "label": "药皇秘境"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "half-life-spring",
+    "title": "一针缝回半生春",
+    "category": "现实 · 温情",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/half-life-spring/cover.jpg",
+    "trailer": "/media/%E4%B8%80%E9%92%88%E7%BC%9D%E5%9B%9E%E5%8D%8A%E7%94%9F%E6%98%A5/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/3jv8cZgymRw/",
+    "synopsis": "老裁缝周明山独守老巷裁缝铺，靠缝补手艺勉强度日。他因救治低血糖晕倒的退休舞蹈家沈玉兰，反被其子沈海涛诬陷偷窃金镯子。沈海涛与银龄服饰公司老板罗广福合谋，伪造授权书、买通营销号网暴周明山，企图侵占沈玉兰房产。沈玉兰清醒后，通过旧旗袍纽扣中的录音芯片向周明山求救。周明山联合社区老人、老厂同事和公益律师，一针一线拼凑证据，最终揭露骗局。真相大白后，周明山在废墟上重开裁缝铺，更名“一针缝回半生春”。那把老缝纫机重新响起，缝补的不仅是旧衣，更是被世俗偏见撕破的晚年尊严。",
+    "stills": [
+      {
+        "src": "/assets/projects/half-life-spring/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/half-life-spring/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/half-life-spring/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/half-life-spring/characters/01.jpg",
+        "label": "周明山"
+      },
+      {
+        "src": "/assets/projects/half-life-spring/characters/02.jpg",
+        "label": "沈玉兰"
+      },
+      {
+        "src": "/assets/projects/half-life-spring/characters/03.jpg",
+        "label": "沈海涛"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/half-life-spring/scenes/01.jpg",
+        "label": "老巷裁缝铺"
+      },
+      {
+        "src": "/assets/projects/half-life-spring/scenes/02.jpg",
+        "label": "封闭式养老院"
+      },
+      {
+        "src": "/assets/projects/half-life-spring/scenes/03.jpg",
+        "label": "银龄手作课堂"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  }
+]
