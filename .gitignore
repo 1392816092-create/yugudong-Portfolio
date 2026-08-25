@@ -5,6 +5,7 @@ dist
 .tools
 ui-qa
 uploads
+tmp
 *.local
 *.log
 *.bak
@@ -13,3 +14,6 @@ uploads
 !.env.example
 portfolio-*-preview.png
 .DS_Store
+
+.vercel
+.env*

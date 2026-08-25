@@ -10,9 +10,20 @@ export const metadata: Metadata = {
   description: "余国栋的 AIGC 叙事短剧、视觉生成、角色设定与场景设计作品集。",
 }
 
+const visualSyncBootstrap = `
+try {
+  if (sessionStorage.getItem("portfolio-visual-sync-seen") === "1") {
+    document.documentElement.classList.add("visual-sync-seen", "visual-sync-complete");
+  }
+} catch (_) {}
+`
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="zh-CN">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: visualSyncBootstrap }} />
+      </head>
       <body>{children}</body>
     </html>
   )

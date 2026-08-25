@@ -18,7 +18,9 @@
     "contact": "联系"
   },
   "transitions": {
-    "accessibilityLabel": "页面故障动态效果"
+    "accessibilityLabel": "页面故障动态效果",
+    "loadingLabel": "加载",
+    "loadingMessage": "正在同步视觉空间"
   },
   "home": {
     "titleLine1": "AIGC执行导演",
@@ -45,12 +47,12 @@
     "eyebrow": "02 / About",
     "titleLine1": "余国栋",
     "titleLine2": "AIGC执行导演",
-    "lead": "AIGC执行导演 / 组长，具备视觉传达与环境设计的复合专业背景。",
+    "lead": "AIGC执行导演 / 组长，具备艺术设计、景观规划与环境设计的复合专业背景。",
     "body": "现负责拆解创意需求、制定生成方向、统筹组内任务分配，并跟进画面质量、叙事节奏与交付节点。在项目执行中协调生成、剪辑、视觉参考和反馈修改，推动创意概念转化为可落地的视觉内容。",
     "facts": [
       {
         "label": "所在地",
-        "value": "浙江 · 杭州"
+        "value": "浙江 · 杭州（工作） / 河南 · 南阳（BASE）"
       },
       {
         "label": "当前职位",
@@ -58,7 +60,15 @@
       },
       {
         "label": "专业背景",
-        "value": "艺术设计（环境设计）硕士 / 视觉传达设计本科"
+        "value": "艺术设计（景观规划设计方向）硕士 / 环境设计（室内、景观）本科"
+      },
+      {
+        "label": "电话",
+        "value": "166 3874 0959"
+      },
+      {
+        "label": "邮箱",
+        "value": "1392816092@qq.com"
       },
       {
         "label": "其他能力",
@@ -89,7 +99,119 @@
         "title": "渲染表达",
         "description": "D5、Enscape、Lumion、ArcGIS"
       }
-    ]
+    ],
+    "resume": {
+      "eyebrow": "Resume / 2026",
+      "title": "履历档案",
+      "description": "工作、教育、技能与专业成果的完整记录。PDF 原版可下载留存。",
+      "downloadLabel": "下载 PDF 简历",
+      "file": "/documents/余国栋_AIGC执行导演.pdf",
+      "profileLabel": "Profile",
+      "profile": "沟通高效、责任心强，具备设计审美、空间规划、平面表达与项目执行经验。能够将 AI 工具融入视觉生产流程，完成从剧本解读、创意理解、视觉参考整理、提示词拆解、Skill 编写到画面迭代和交付协同的完整执行。对镜头节奏、分镜优化与画面一致性保持敏感，能够在创意表达与实际生产条件之间寻找平衡；同时具备团队协作意识，能主动同步问题、跟进反馈并推进节点落地。",
+      "workLabel": "Work Experience",
+      "work": [
+        {
+          "period": "2026.04 — 至今",
+          "company": "杭州云爻文化科技有限公司",
+          "role": "AIGC执行导演 / 组长",
+          "bullets": [
+            "从 AIGC 生成岗位开始参与项目制作，负责生成素材测试、视觉风格探索、画面迭代与基础流程执行，逐步熟悉 AI 影像生产链路。",
+            "升任 AIGC执行导演 / 组长，负责拆解创意需求、制定生成方向、统筹组内任务分配，并跟进画面质量、节奏与交付节点。",
+            "具备提示词撰写与 Skill 编写能力，可结合项目目标整理可复用的生成方法与执行规范，提升组内协作效率。",
+            "可进行剧本解读、人物关系与场次目标拆解，参与分镜优化、视觉参考梳理及镜头节奏调整，推动创意概念转化为可落地的视觉内容。"
+          ]
+        },
+        {
+          "period": "2023.11 — 2024.03",
+          "company": "武汉美构设计顾问有限公司",
+          "role": "方案设计师助理",
+          "bullets": [
+            "协助主创设计师完成客户沟通、需求分析，并参与项目现场测量，绘制方案平面图。",
+            "负责与效果图公司对接，精确传达设计意图并监督成图质量，有效保障多个景观项目的方案进度与效果。"
+          ]
+        }
+      ],
+      "educationLabel": "Education",
+      "education": [
+        {
+          "period": "2022.09 — 2025.07",
+          "school": "河南工业大学",
+          "degree": "艺术设计（景观规划设计方向）· 硕士"
+        },
+        {
+          "period": "2018.09 — 2022.07",
+          "school": "洛阳师范学院",
+          "degree": "环境设计（室内、景观）· 本科"
+        }
+      ],
+      "toolsLabel": "Skills & Tools",
+      "tools": [
+        {
+          "label": "AIGC 生成与制作",
+          "description": "即梦、Midjourney、Stable Diffusion / ComfyUI、Flux、Seedream、Nano Banana、ChatGPT、Kling、可灵 AI、Veo、Runway、Sora、海螺 AI、Pika、Vidu、PixVerse、万相、Luma Dream Machine、剪映 AI、Topaz Video AI"
+        },
+        {
+          "label": "传统设计与后期",
+          "description": "Photoshop、Illustrator、InDesign、Premiere Pro、After Effects、Lightroom、DaVinci Resolve、Cinema 4D、Blender、3ds Max、SketchUp、AutoCAD、Lumion、Enscape、Figma、Axure RP、剪映专业版"
+        }
+      ],
+      "projectsLabel": "AIGC Drama Credits",
+      "projects": [
+        "婚礼当天我改嫁百万摄影师",
+        "新婚当日，我以医术唤醒沉睡娇妻",
+        "穿书后不做甜妹，带冷面域主革新书中世界",
+        "天渊帝尊之这个大师兄不太正经",
+        "她不爱我，我偏要救她",
+        "一针缝回半生春",
+        "开局天灾：我囤万亿物资当统帅",
+        "大胤狂婿",
+        "王牌归来，从青云区开始狂飙",
+        "觉醒较真系统我专治不服"
+      ],
+      "awardsLabel": "Selected Awards",
+      "awards": [
+        {
+          "year": "2022 — 2024",
+          "title": "省级学业奖学金"
+        },
+        {
+          "year": "2024",
+          "title": "东方设计奖全国高校创新设计大赛一等奖"
+        },
+        {
+          "year": "2024",
+          "title": "第11届未来设计师全国高校数字艺术设计大赛省级二等奖"
+        },
+        {
+          "year": "2023",
+          "title": "园冶杯三等奖"
+        },
+        {
+          "year": "2023",
+          "title": "SGADC新加坡金沙艺术设计大赛二等奖"
+        },
+        {
+          "year": "2023",
+          "title": "中国品牌设计大赛一等奖"
+        },
+        {
+          "year": "2023",
+          "title": "中国国际园林景观规划设计大赛（艾景奖）一等奖"
+        },
+        {
+          "year": "2023",
+          "title": "米兰设计周河南分赛区二等奖"
+        },
+        {
+          "year": "2023",
+          "title": "中国好创意暨全国数字艺术设计大赛国家级三等奖"
+        },
+        {
+          "year": "2023",
+          "title": "第二届 HKDADC 香港数字艺术设计大赛二等奖"
+        }
+      ]
+    }
   },
   "experience": {
     "eyebrow": "03 / Experience",

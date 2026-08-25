@@ -6,6 +6,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 
+import { visualReadyEvent } from "../components/initial-sync-screen"
+
 export type PageGlitchKey =
   | "home"
   | "about"
@@ -61,22 +63,38 @@ export function PageGlitchTransition({
   pageTitle,
   accessibilityLabel,
 }: PageGlitchTransitionProps) {
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(false)
   const cloneHostRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const root = document.documentElement
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let timer = 0
+    let started = false
 
-    setVisible(true)
-    root.classList.add("route-glitch-active")
+    const begin = () => {
+      if (started) return
+      started = true
+      setVisible(true)
+      root.classList.add("route-glitch-active")
 
-    const timer = window.setTimeout(() => {
-      setVisible(false)
-      root.classList.remove("route-glitch-active")
-    }, reducedMotion ? 220 : 720)
+      timer = window.setTimeout(() => {
+        setVisible(false)
+        root.classList.remove("route-glitch-active")
+      }, reducedMotion ? 220 : 720)
+    }
+
+    if (
+      root.classList.contains("visual-sync-complete") ||
+      !document.querySelector(".visual-sync-screen")
+    ) {
+      begin()
+    } else {
+      window.addEventListener(visualReadyEvent, begin, { once: true })
+    }
 
     return () => {
+      window.removeEventListener(visualReadyEvent, begin)
       window.clearTimeout(timer)
       root.classList.remove("route-glitch-active")
     }

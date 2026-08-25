@@ -34,7 +34,7 @@ const gallery = (slug: string, group: string, labels: string[]) =>
   }))
 
 const trailer = (folder: string) =>
-  window.location.protocol === "file:"
+  typeof window !== "undefined" && window.location.protocol === "file:"
     ? `../../${folder}/trailer.mp4`
     : `/media/${encodeURIComponent(folder)}/trailer.mp4`
 

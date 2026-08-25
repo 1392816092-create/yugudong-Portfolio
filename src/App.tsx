@@ -1,6 +1,13 @@
 "use client"
 
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type RefObject,
+} from "react"
 
 import { projects as builtInProjects, type GalleryItem, type PortfolioProject } from "@/data"
 import { DataStarfield } from "@/DataStarfield"
@@ -20,12 +27,13 @@ const mainNavigation = [
 
 export type PortfolioPage = "home" | "about" | "projects" | "experience" | "contact" | "project" | "admin"
 
-function Icon({ name }: { name: "arrow" | "back" | "menu" | "close" }) {
+function Icon({ name }: { name: "arrow" | "back" | "menu" | "close" | "download" }) {
   const path = {
     arrow: "M7 17 17 7M8 7h9v9",
     back: "m14.5 6-6 6 6 6M9 12h10",
     menu: "M5 8h14M5 16h14",
     close: "m6 6 12 12M18 6 6 18",
+    download: "M12 3v12m0 0 5-5m-5 5-5-5M5 21h14",
   }[name]
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -243,8 +251,92 @@ function SiteFooter({ site }: { site: SiteContent }) {
   )
 }
 
+const optimizedHomeImages: Record<string, { avif: string; webp: string }> = {
+  "/assets/home/base.png": {
+    avif:
+      "/assets/home/optimized-v1/base-1600.avif 1600w, /assets/home/optimized-v1/base-2560.avif 2560w, /assets/home/optimized-v1/base-3840.avif 3840w",
+    webp:
+      "/assets/home/optimized-v1/base-1600.webp 1600w, /assets/home/optimized-v1/base-2560.webp 2560w, /assets/home/optimized-v1/base-3840.webp 3840w",
+  },
+  "/assets/home/reveal.png": {
+    avif:
+      "/assets/home/optimized-v1/reveal-1600.avif 1600w, /assets/home/optimized-v1/reveal-2560.avif 2560w, /assets/home/optimized-v1/reveal-3840.avif 3840w",
+    webp:
+      "/assets/home/optimized-v1/reveal-1600.webp 1600w, /assets/home/optimized-v1/reveal-2560.webp 2560w, /assets/home/optimized-v1/reveal-3840.webp 3840w",
+  },
+}
+
+function HomeRevealPicture({
+  src,
+  alt,
+  className,
+  imageRef,
+  fetchPriority = "auto",
+  onLoad,
+  onError,
+}: {
+  src: string
+  alt: string
+  className: string
+  imageRef?: RefObject<HTMLImageElement | null>
+  fetchPriority?: "high" | "low" | "auto"
+  onLoad?: () => void
+  onError?: () => void
+}) {
+  const optimized = optimizedHomeImages[src]
+  const image = (
+    <img
+      ref={imageRef}
+      className={className}
+      src={src}
+      alt={alt}
+      draggable={false}
+      decoding="async"
+      fetchPriority={fetchPriority}
+      onLoad={onLoad}
+      onError={onError}
+    />
+  )
+
+  if (!optimized) return image
+
+  return (
+    <picture className="home-reveal-picture">
+      <source type="image/avif" srcSet={optimized.avif} sizes="100vw" />
+      <source type="image/webp" srcSet={optimized.webp} sizes="100vw" />
+      {image}
+    </picture>
+  )
+}
+
 function HomeRevealHero({ site }: { site: SiteContent }) {
   const heroRef = useRef<HTMLElement>(null)
+  const baseImageRef = useRef<HTMLImageElement>(null)
+  const [baseReady, setBaseReady] = useState(false)
+  const [revealRequested, setRevealRequested] = useState(false)
+  const [revealReady, setRevealReady] = useState(false)
+
+  useEffect(() => {
+    setBaseReady(false)
+    setRevealRequested(false)
+    setRevealReady(false)
+    const image = baseImageRef.current
+    if (image?.complete && image.naturalWidth > 0) setBaseReady(true)
+  }, [site.home.baseImage, site.home.revealImage])
+
+  useEffect(() => {
+    if (!baseReady) return
+    const hero = heroRef.current
+    if (!hero) return
+
+    const requestReveal = () => setRevealRequested(true)
+    const timer = window.setTimeout(requestReveal, 320)
+    hero.addEventListener("pointermove", requestReveal, { once: true, passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      hero.removeEventListener("pointermove", requestReveal)
+    }
+  }, [baseReady])
 
   useEffect(() => {
     const hero = heroRef.current
@@ -303,40 +395,53 @@ function HomeRevealHero({ site }: { site: SiteContent }) {
   } as CSSProperties
 
   return (
-    <section className="home-reveal" ref={heroRef} style={imageStyle}>
+    <section
+      className={`home-reveal${revealReady ? " is-reveal-ready" : ""}`}
+      ref={heroRef}
+      style={imageStyle}
+    >
       <div className="home-reveal-media">
-        <img
+        <HomeRevealPicture
           className="home-reveal-image home-reveal-image--base"
           src={site.home.baseImage}
           alt={site.home.baseImageAlt}
-          draggable={false}
+          imageRef={baseImageRef}
           fetchPriority="high"
+          onLoad={() => setBaseReady(true)}
+          onError={() => setBaseReady(true)}
         />
-        <div className="home-reveal-layer">
-          <img
-            className="home-reveal-image"
-            src={site.home.revealImage}
-            alt={site.home.revealImageAlt}
-            draggable={false}
-            fetchPriority="high"
-          />
-        </div>
-        <div className="home-reveal-fragments" aria-hidden="true">
-          {[0, 1, 2].map((index) => (
-            <div className={`home-reveal-fragment home-reveal-fragment--${index + 1}`} key={index}>
-              <img
-                className="home-reveal-image"
-                src={site.home.revealImage}
-                alt=""
-                draggable={false}
-                fetchPriority="high"
-              />
-            </div>
-          ))}
-        </div>
+        {revealRequested && (
+          <div className="home-reveal-layer">
+            <HomeRevealPicture
+              className="home-reveal-image"
+              src={site.home.revealImage}
+              alt={site.home.revealImageAlt}
+              fetchPriority="low"
+              onLoad={() => setRevealReady(true)}
+            />
+          </div>
+        )}
+        {revealReady && (
+          <div className="home-reveal-fragments" aria-hidden="true">
+            {[0, 1, 2].map((index) => (
+              <div className={`home-reveal-fragment home-reveal-fragment--${index + 1}`} key={index}>
+                <HomeRevealPicture
+                  className="home-reveal-image"
+                  src={site.home.revealImage}
+                  alt=""
+                  fetchPriority="low"
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-      <HomeParticleField />
-      <PointerDataFlow mode="reveal" />
+      {baseReady && (
+        <>
+          <HomeParticleField />
+          <PointerDataFlow mode="reveal" />
+        </>
+      )}
 
       <div className="home-reveal-index" aria-hidden="true">
         <span>{site.identity.portfolioLabel}</span>
@@ -477,6 +582,103 @@ function AboutPage({ site }: { site: SiteContent }) {
             {site.about.skills.map((skill, index) => (
               <article key={`${skill.number}-${index}`}><span>{skill.number}</span><h3>{skill.title}</h3><p>{skill.description}</p></article>
             ))}
+          </div>
+        </section>
+        <section className="resume-archive" aria-labelledby="resume-title">
+          <header className="resume-heading">
+            <div>
+              <p className="section-label">{site.about.resume.eyebrow}</p>
+              <h2 id="resume-title">{site.about.resume.title}</h2>
+            </div>
+            <div className="resume-heading-meta">
+              <p>{site.about.resume.description}</p>
+              <a
+                className="resume-download"
+                href={site.about.resume.file}
+                download="余国栋_AIGC执行导演.pdf"
+              >
+                <span>{site.about.resume.downloadLabel}</span>
+                <Icon name="download" />
+              </a>
+            </div>
+          </header>
+
+          <div className="resume-profile resume-ruled-block">
+            <p className="section-label">{site.about.resume.profileLabel}</p>
+            <p>{site.about.resume.profile}</p>
+          </div>
+
+          <section className="resume-group">
+            <p className="section-label">{site.about.resume.workLabel}</p>
+            <div className="resume-work-list">
+              {site.about.resume.work.map((item, index) => (
+                <article key={`${item.company}-${index}`}>
+                  <time>{item.period}</time>
+                  <div className="resume-work-heading">
+                    <h3>{item.company}</h3>
+                    <p>{item.role}</p>
+                  </div>
+                  <ul>
+                    {item.bullets.map((bullet, bulletIndex) => (
+                      <li key={`${item.company}-bullet-${bulletIndex}`}>{bullet}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <div className="resume-split">
+            <section className="resume-group">
+              <p className="section-label">{site.about.resume.educationLabel}</p>
+              <div className="resume-education-list">
+                {site.about.resume.education.map((item, index) => (
+                  <article key={`${item.school}-${index}`}>
+                    <time>{item.period}</time>
+                    <h3>{item.school}</h3>
+                    <p>{item.degree}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="resume-group">
+              <p className="section-label">{site.about.resume.toolsLabel}</p>
+              <div className="resume-tools-list">
+                {site.about.resume.tools.map((item, index) => (
+                  <article key={`${item.label}-${index}`}>
+                    <h3>{item.label}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <div className="resume-split resume-split--credits">
+            <section className="resume-group">
+              <p className="section-label">{site.about.resume.projectsLabel}</p>
+              <ol className="resume-project-list">
+                {site.about.resume.projects.map((project, index) => (
+                  <li key={`${project}-${index}`}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <p>{project}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="resume-group">
+              <p className="section-label">{site.about.resume.awardsLabel}</p>
+              <div className="resume-awards-list">
+                {site.about.resume.awards.map((award, index) => (
+                  <article key={`${award.title}-${index}`}>
+                    <time>{award.year}</time>
+                    <p>{award.title}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         </section>
       </main>
@@ -664,6 +866,19 @@ const contentKeyLabels: Record<string, string> = {
   skillsTitle: "技能标题",
   skillsDescription: "技能说明",
   skills: "技能条目",
+  resume: "完整履历",
+  downloadLabel: "简历下载按钮文字",
+  file: "简历文件路径",
+  profileLabel: "自我评价栏目名",
+  profile: "自我评价",
+  company: "公司名称",
+  bullets: "工作内容",
+  school: "学校名称",
+  degree: "学历与专业",
+  tools: "技能工具",
+  projectsLabel: "漫剧项目栏目名",
+  awardsLabel: "获奖经历栏目名",
+  awards: "获奖经历",
   number: "序号",
   workLabel: "工作经历栏目名",
   work: "工作经历",
@@ -837,15 +1052,20 @@ function AdminPage({
   onReload: () => Promise<void>
   onReloadSite: () => Promise<void>
 }) {
-  const [token, setToken] = useState(() => sessionStorage.getItem("portfolio-admin-token") || "")
+  const [token, setToken] = useState("")
   const [password, setPassword] = useState("")
   const [message, setMessage] = useState("")
   const [busy, setBusy] = useState(false)
   const [editing, setEditing] = useState<PortfolioProject | null>(null)
-  const isServer = window.location.protocol.startsWith("http")
+  const [isServer, setIsServer] = useState(false)
   const siteFields = flattenSiteText(site).filter(
     (field) => field.path !== "home.baseImage" && field.path !== "home.revealImage",
   )
+
+  useEffect(() => {
+    setToken(sessionStorage.getItem("portfolio-admin-token") || "")
+    setIsServer(window.location.protocol.startsWith("http"))
+  }, [])
 
   const login = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -1311,11 +1531,10 @@ function AdminPage({
 }
 
 function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
-  const [managedProjects, setManagedProjects] = useState<PortfolioProject[]>([])
+  const [managedProjects, setManagedProjects] = useState<PortfolioProject[]>(builtInProjects)
   const [site, setSite] = useState<SiteContent>(defaultSiteContent)
-  const [loading, setLoading] = useState(window.location.protocol.startsWith("http"))
-  const isServer = window.location.protocol.startsWith("http")
-  const projects = isServer ? managedProjects : builtInProjects
+  const [loading, setLoading] = useState(false)
+  const projects = managedProjects
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -1385,7 +1604,7 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
 
   const loadManagedProjects = async () => {
     if (!window.location.protocol.startsWith("http")) {
-      setManagedProjects([])
+      setManagedProjects(builtInProjects)
       setLoading(false)
       return
     }

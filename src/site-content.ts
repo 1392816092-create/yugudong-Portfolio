@@ -28,6 +28,8 @@ export type SiteContent = {
   }
   transitions: {
     accessibilityLabel: string
+    loadingLabel: string
+    loadingMessage: string
   }
   home: {
     titleLine1: string
@@ -61,6 +63,40 @@ export type SiteContent = {
     skillsTitle: string
     skillsDescription: string
     skills: Array<{ number: string; title: string; description: string }>
+    resume: {
+      eyebrow: string
+      title: string
+      description: string
+      downloadLabel: string
+      file: string
+      profileLabel: string
+      profile: string
+      workLabel: string
+      work: Array<{
+        period: string
+        company: string
+        role: string
+        bullets: string[]
+      }>
+      educationLabel: string
+      education: Array<{
+        period: string
+        school: string
+        degree: string
+      }>
+      toolsLabel: string
+      tools: Array<{
+        label: string
+        description: string
+      }>
+      projectsLabel: string
+      projects: string[]
+      awardsLabel: string
+      awards: Array<{
+        year: string
+        title: string
+      }>
+    }
   }
   experience: {
     eyebrow: string
