@@ -20,6 +20,8 @@ import next from "next"
 const root = path.dirname(fileURLToPath(import.meta.url))
 const projectsRoot = path.dirname(root)
 const contentRoot = path.join(root, "content")
+const publicRoot = path.join(root, "public")
+const webMediaRoot = path.join(publicRoot, "media")
 const uploadsRoot = path.join(root, "uploads")
 const uploadTempRoot = path.join(uploadsRoot, ".tmp")
 const projectsFile = path.join(contentRoot, "projects.json")
@@ -534,7 +536,10 @@ app.delete("/api/projects/:slug", requireAdmin, (request, response) => {
 app.use("/uploads", express.static(uploadsRoot, { maxAge: "1d", index: false }))
 
 app.get("/media/:folder/trailer.mp4", (request, response) => {
-  const mediaPath = safePath(projectsRoot, path.join(request.params.folder, "trailer.mp4"))
+  const relativePath = path.join(request.params.folder, "trailer.mp4")
+  const optimizedPath = safePath(webMediaRoot, relativePath)
+  const sourcePath = safePath(projectsRoot, relativePath)
+  const mediaPath = optimizedPath && existsSync(optimizedPath) ? optimizedPath : sourcePath
   if (!mediaPath || !existsSync(mediaPath) || !statSync(mediaPath).isFile()) {
     response.status(404).send("找不到视频文件")
     return
