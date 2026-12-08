@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="本地创作提示词资料库：按领域、主题与原始分类检索 6,050 条中文提示词。">
+  <meta name="color-scheme" content="light dark">
+  <title>创作档案 · 提示词资料库</title>
+  <script src="theme-init.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23d4b58b'/%3E%3Cpath d='M11 12h8v8h-8zm10 0h8v8h-8zM11 22h8v6h-8zm10 0h8v6h-8z' fill='%23191d20'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/portfolio-palette.css">
+  <link rel="stylesheet" href="/portfolio-ascii.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="library-data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script type="module" src="/home-reference/js/portfolio-ascii.js"></script>
+</head>
+<body data-ascii-surface="viewport">
+  <canvas class="ascii-field ascii-viewport-field" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="app-header">
+    <div class="brand-area">
+      <button class="icon-button mobile-menu" id="menu-button" aria-label="打开分类目录" aria-expanded="false" data-icon="menu"></button>
+      <button class="brand" id="brand-home" aria-label="创作档案，返回全部提示词">
+        <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+        <span><strong>创作档案</strong><small>PROMPT ATLAS</small></span>
+      </button>
+    </div>
+    <nav class="header-nav" aria-label="资料库导航">
+      <button class="header-link active" data-scope="all">提示词库</button>
+      <button class="header-link" data-scope="favorites">我的收藏 <span id="header-favorite-count">0</span></button>
+    </nav>
+    <div class="header-actions">
+      <span class="offline-status"><i></i>离线可用</span>
+      <span class="header-divider"></span>
+      <button class="icon-button" id="theme-button" aria-label="切换明暗主题" title="切换明暗主题" data-icon="sun"></button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="分类目录">
+    <div class="sidebar-top"><span class="section-label">我的资料库</span><span class="tiny-label">LOCAL</span></div>
+    <div class="scope-navigation">
+      <button class="scope-button active" data-scope="all"><span data-icon="grid"></span><span>全部提示词</span><b id="all-count">6,050</b></button>
+      <button class="scope-button" data-scope="favorites"><span data-icon="bookmark"></span><span>我的收藏</span><b id="side-favorite-count">0</b></button>
+      <button class="scope-button" data-scope="history"><span data-icon="clock"></span><span>最近浏览</span><b id="history-count">0</b></button>
+    </div>
+    <div class="sidebar-section-heading"><span class="section-label">创作目录</span><span class="tiny-label">三级分类</span></div>
+    <label class="category-search"><span data-icon="search"></span><input id="category-search" placeholder="查找分类" aria-label="查找分类"><kbd>⌕</kbd></label>
+    <nav class="category-tree" id="category-tree" aria-label="领域、主题与原始分类"></nav>
+    <div class="sidebar-footer"><span class="archive-symbol" data-icon="archive"></span><div><strong>你的创作资料，井然有序。</strong><small>7 个领域 · 85 个原始分类</small></div></div>
+  </aside>
+
+  <main id="main" class="main-content">
+    <section class="library-intro" aria-labelledby="intro-title">
+      <div class="intro-copy"><span class="eyebrow"><i></i>YOUR PERSONAL CREATIVE LIBRARY</span><h1 id="intro-title">创作提示词库<span>。</span></h1><p id="intro-description">从风格到镜头，从故事到声音。让创作方法，随手可得。</p><div class="intro-meta"><span><b>6,050</b> 条中文正文</span><i></i><span><b>85</b> 个原始分类</span><i></i><span>可搜索 · 可收藏 · 可复制</span></div></div>
+      <div class="intro-art" aria-hidden="true"><div class="art-grid"></div><span class="art-index">THE CREATIVE INDEX</span><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-cross"></div><span class="art-caption">IDEA → METHOD → CREATION</span><span class="art-edition">VOL. 01</span></div>
+    </section>
+
+    <section class="search-section" aria-label="搜索和筛选">
+      <form class="main-search" id="search-form" role="search"><span data-icon="search"></span><input id="library-search" type="search" autocomplete="off" placeholder="搜索标题、正文或标签，例如：逆光、追逐、三视图" aria-label="搜索提示词"><button type="button" id="clear-search" class="icon-button" aria-label="清除搜索" hidden data-icon="close"></button><kbd class="search-shortcut">/</kbd><span class="search-divider"></span><select id="search-scope" aria-label="搜索范围"><option value="all">全文搜索</option><option value="title">仅标题</option></select></form>
+      <div class="domain-tabs" id="domain-tabs" aria-label="按创作领域筛选"></div>
+      <div class="tag-filter-row"><span class="filter-label" data-icon="tag"></span><span class="tag-label">内容标签</span><div class="tag-options" id="tag-options"></div><button class="text-button tag-more" id="more-tags" aria-expanded="false">更多标签 <span data-icon="chevron-down"></span></button></div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="breadcrumb" id="breadcrumb" aria-label="当前位置"></div>
+      <div class="results-toolbar"><div class="results-heading"><h2 id="results-title">全部提示词</h2><span class="result-total" id="result-total">6,050</span></div><div class="results-controls"><button class="text-button export-button" id="export-favorites" hidden><span data-icon="download"></span>导出收藏</button><select id="template-type" aria-label="模板类型"><option value="all">所有模板</option><option value="parameterized">可填写主体</option><option value="direct">直接使用</option></select><select id="sort-order" aria-label="排序方式"><option value="featured">精选优先</option><option value="title">标题排序</option><option value="short">短正文优先</option><option value="long">长正文优先</option></select><div class="view-switch" aria-label="显示方式"><button class="icon-button active" data-view="grid" aria-label="卡片视图" aria-pressed="true" title="卡片视图" data-icon="grid"></button><button class="icon-button" data-view="list" aria-label="列表视图" aria-pressed="false" title="列表视图" data-icon="list"></button></div></div></div>
+      <div class="active-filters" id="active-filters" hidden></div>
+      <div class="result-help" id="result-help">按领域、主题和分类逐级查找，或直接搜索正文。</div>
+      <div class="prompt-grid" id="prompt-grid" aria-live="polite" aria-busy="true"></div>
+      <div class="empty-state" id="empty-state" hidden><div class="empty-icon" data-icon="search"></div><h3 id="empty-title">没有找到对应的提示词</h3><p id="empty-description">试试更短的关键词，或减少筛选条件。</p><button class="primary-button" id="reset-empty">清除筛选</button></div>
+      <div class="pagination-area" id="pagination-area"><div class="pagination-info"><span id="pagination-info"></span><select id="page-size" aria-label="每页条数"><option value="12">12 条 / 页</option><option value="24" selected>24 条 / 页</option><option value="48">48 条 / 页</option><option value="96">96 条 / 页</option></select></div><nav class="pagination" id="pagination" aria-label="分页"></nav></div>
+    </section>
+    <footer class="page-footer"><span><span class="mini-mark">▧</span> 创作档案 <span class="footer-dot">·</span> 把方法留在手边</span><span>资料来源 MOKE AIGC <span class="footer-dot">·</span> 收藏与记录保存在此浏览器</span></footer>
+  </main>
+
+  <dialog class="detail-drawer" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-header"><div class="detail-heading-label"><span data-icon="file"></span><span>提示词详情</span></div><div><button class="icon-button" id="detail-favorite" aria-label="收藏提示词" data-icon="bookmark"></button><button class="icon-button" id="detail-close" aria-label="关闭详情" data-icon="close"></button></div></div>
+    <div class="detail-scroll"><div class="detail-breadcrumb" id="detail-breadcrumb"></div><h2 id="detail-title"></h2><p class="detail-summary" id="detail-summary"></p><div class="detail-tags" id="detail-tags"></div><div class="detail-media" id="detail-media"><span data-icon="image"></span><span>参考图片待补充</span><small>IMAGE REFERENCE</small></div>
+      <section class="subject-section" id="subject-section" hidden><label for="subject-input"><span data-icon="sparkles"></span>填入你的创作主体 <span>选填</span></label><textarea id="subject-input" rows="2" maxlength="2000" placeholder="例如：雨夜中的熊猫剑客"></textarea><p>填入后会替换正文里的 [Subject]，原始模板保持保留。</p></section>
+      <section class="body-section" aria-labelledby="body-title"><div class="prompt-version" id="prompt-version" hidden><span>正文版本</span><div class="body-mode"><button class="active" id="complete-version-label" data-body-version="complete" aria-pressed="true">详细开发版</button><button id="base-version-label" data-body-version="base" aria-pressed="false">基础版</button></div></div><div class="body-heading"><h3 id="body-title">提示词正文</h3><div class="body-mode" id="body-mode" hidden><button class="active" data-body-mode="preview">填写预览</button><button data-body-mode="original">未填原文</button></div><button class="text-button" id="select-body">全选</button></div><pre class="prompt-body" id="prompt-body" tabindex="0"></pre><div class="body-footnote"><span id="body-length"></span><span id="body-status">中文原文</span></div></section>
+      <details class="source-details"><summary>来源与素材信息 <span data-icon="chevron-down"></span></summary><dl><dt>原始分类</dt><dd id="source-category"></dd><dt>素材 ID</dt><dd id="source-id"></dd><dt>版本</dt><dd id="source-version" class="version-text"></dd><dt>原始来源</dt><dd><a id="source-link" href="https://www.mokeaigc.ai/cinematique.html" target="_blank" rel="noopener noreferrer">在 MOKE 查看 <span>↗</span></a></dd><dt>来源说明</dt><dd id="source-note"></dd><dt>使用说明</dt><dd id="source-rights"></dd></dl></details>
+      <section class="related-section"><div class="related-heading"><h3>同类提示词</h3><span id="related-count"></span></div><div id="related-prompts"></div></section>
+    </div>
+    <div class="detail-footer"><button class="secondary-button" id="download-prompt"><span data-icon="download"></span>下载正文</button><button class="primary-button" id="copy-prompt"><span data-icon="copy"></span>复制当前提示词</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><span data-icon="check"></span><span id="toast-message"></span></div>
+  <noscript><div class="noscript-message">请启用 JavaScript，以便检索和浏览本地提示词正文。</div></noscript>
+</body>
+</html>
