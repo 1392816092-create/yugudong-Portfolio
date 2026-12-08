@@ -24,6 +24,7 @@ const publicRoot = path.join(root, "public")
 const webMediaRoot = path.join(publicRoot, "media")
 const uploadsRoot = path.join(root, "uploads")
 const uploadTempRoot = path.join(uploadsRoot, ".tmp")
+const promptLibraryRoot = path.join(root, "local-content", "prompt-library")
 const projectsFile = path.join(contentRoot, "projects.json")
 const siteFile = path.join(contentRoot, "site.json")
 const host = process.env.HOST || "127.0.0.1"
@@ -534,6 +535,38 @@ app.delete("/api/projects/:slug", requireAdmin, (request, response) => {
 })
 
 app.use("/uploads", express.static(uploadsRoot, { maxAge: "1d", index: false }))
+
+const localAddresses = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"])
+const localHostnames = new Set(["localhost", "127.0.0.1", "[::1]"])
+const promptLibraryPolicy = [
+  "default-src 'none'",
+  "script-src 'self' 'sha256-deOAVVwBZ0LLSUzjSHl5hr/cFaWfbLzJDy/aVU2VrdY='",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'self'",
+].join("; ")
+
+app.use(
+  "/prompt-library",
+  (request, response, next) => {
+    if (!localAddresses.has(request.socket.remoteAddress) || !localHostnames.has(request.hostname.toLowerCase())) {
+      response.sendStatus(404)
+      return
+    }
+    next()
+  },
+  express.static(promptLibraryRoot, {
+    setHeaders(response, filePath) {
+      response.setHeader("X-Content-Type-Options", "nosniff")
+      if (path.extname(filePath) === ".html") {
+        response.setHeader("Content-Security-Policy", promptLibraryPolicy)
+        response.setHeader("Referrer-Policy", "no-referrer")
+      }
+    },
+  }),
+)
 
 app.get("/media/:folder/trailer.mp4", (request, response) => {
   const relativePath = path.join(request.params.folder, "trailer.mp4")

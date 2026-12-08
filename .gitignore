@@ -5,6 +5,7 @@ dist
 .tools
 ui-qa
 uploads
+/local-content/
 tmp
 *.local
 *.log

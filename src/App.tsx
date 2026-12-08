@@ -15,17 +15,26 @@ import { BlurText } from "@/BlurText"
 import { HomeParticleField } from "@/HomeParticleField"
 import { PageGlitchTransition, type PageGlitchKey } from "@/PageGlitchTransition"
 import { PointerDataFlow } from "@/PointerDataFlow"
+import { isPortfolioSection, portfolioSections, type PortfolioSectionKey } from "@/portfolio-sections"
 import { defaultSiteContent, type SiteContent } from "@/site-content"
 
 const mainNavigation = [
   ["home", "/"],
-  ["about", "/about"],
   ["projects", "/projects"],
+  ["director", portfolioSections.director.path],
+  ["visuals", portfolioSections.visuals.path],
+  ["prompts", portfolioSections.prompts.path],
+  ["about", "/about"],
   ["experience", "/experience"],
   ["contact", "/contact"],
 ] as const
 
-export type PortfolioPage = "home" | "about" | "projects" | "experience" | "contact" | "project" | "admin"
+type PublicPortfolioPage = (typeof mainNavigation)[number][0]
+export type PortfolioPage = PublicPortfolioPage | "project" | "admin"
+
+function navigationLabel(key: PublicPortfolioPage, site: SiteContent) {
+  return isPortfolioSection(key) ? portfolioSections[key].title : site.navigation[key]
+}
 
 function Icon({ name }: { name: "arrow" | "back" | "menu" | "close" | "download" }) {
   const path = {
@@ -166,7 +175,16 @@ function ProjectPage({
               <p>{site.projectDetail.trailerEyebrow}</p>
               <h2>{site.projectDetail.trailerTitle}</h2>
             </header>
-            <video className="project-trailer" controls playsInline preload="metadata" poster={project.cover}>
+            <video
+              className="project-trailer"
+              controls
+              controlsList="nodownload noremoteplayback"
+              disablePictureInPicture
+              playsInline
+              preload="metadata"
+              poster={project.cover}
+              onContextMenu={(event) => event.preventDefault()}
+            >
               <source src={project.trailer} type="video/mp4" />
             </video>
           </section>
@@ -214,15 +232,22 @@ function SiteHeader({ activePath, site }: { activePath: string; site: SiteConten
       <nav className="site-nav" aria-label="主导航">
         {mainNavigation.map(([key, href]) => (
           <a className={activePath === href ? "is-active" : undefined} href={href} key={href} aria-current={activePath === href ? "page" : undefined}>
-            {site.navigation[key]}
+            {navigationLabel(key, site)}
           </a>
         ))}
       </nav>
-      <button className="menu-button" type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "关闭导航" : "打开导航"}>
+      <button
+        className="menu-button"
+        type="button"
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-label={menuOpen ? "关闭导航" : "打开导航"}
+        aria-expanded={menuOpen}
+        aria-controls={menuOpen ? "site-mobile-menu" : undefined}
+      >
         <Icon name={menuOpen ? "close" : "menu"} />
       </button>
       {menuOpen && (
-        <nav className="mobile-menu" aria-label="移动端导航">
+        <nav className="mobile-menu" id="site-mobile-menu" aria-label="移动端导航">
           {mainNavigation.map(([key, href]) => (
             <a
               className={activePath === href ? "is-active" : undefined}
@@ -231,7 +256,7 @@ function SiteHeader({ activePath, site }: { activePath: string; site: SiteConten
               aria-current={activePath === href ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
             >
-              {site.navigation[key]}
+              {navigationLabel(key, site)}
             </a>
           ))}
         </nav>
@@ -531,6 +556,36 @@ function ProjectsPage({ projects, site }: { projects: PortfolioProject[]; site: 
         </section>
       </main>
       <SiteFooter site={site} />
+    </div>
+  )
+}
+
+function PortfolioSectionPage({ sectionKey, site }: { sectionKey: PortfolioSectionKey; site: SiteContent }) {
+  const section = portfolioSections[sectionKey]
+  const isPromptLibrary = sectionKey === "prompts"
+
+  return (
+    <div className="portfolio-site">
+      <SiteHeader activePath={section.path} site={site} />
+      <main className="page-main" id="main-content">
+        {isPromptLibrary ? (
+          <iframe
+            className="prompt-library-frame"
+            src="/prompt-library/index.html"
+            title="创作档案 · 提示词资料库"
+            allow="clipboard-write"
+          />
+        ) : (
+          <section className="works portfolio-section" aria-labelledby="portfolio-section-title">
+            <header className="section-heading">
+              <h1 id="portfolio-section-title">{section.title}</h1>
+              <p>{section.description}</p>
+            </header>
+            <p className="portfolio-section-empty">{section.emptyMessage}</p>
+          </section>
+        )}
+      </main>
+      {!isPromptLibrary && <SiteFooter site={site} />}
     </div>
   )
 }
@@ -1535,6 +1590,7 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
   const [site, setSite] = useState<SiteContent>(defaultSiteContent)
   const [loading, setLoading] = useState(false)
   const projects = managedProjects
+  const section = isPortfolioSection(page) ? portfolioSections[page] : undefined
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -1641,15 +1697,15 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
   }, [])
 
   useEffect(() => {
-    document.title = site.seo.title
+    document.title = section ? `${section.title}｜${site.seo.title}` : site.seo.title
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (!description) {
       description = document.createElement("meta")
       description.name = "description"
       document.head.appendChild(description)
     }
-    description.content = site.seo.description
-  }, [site.seo.description, site.seo.title])
+    description.content = section?.description ?? site.seo.description
+  }, [section, site.seo.description, site.seo.title])
 
   if (page === "admin") {
     return (
@@ -1695,15 +1751,11 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
     if (loading) return <div className="route-loading">{site.projectDetail.loadingProjects}</div>
   }
 
-  const glitchKey: PageGlitchKey =
-    page === "about" ||
-    page === "projects" ||
-    page === "experience" ||
-    page === "contact"
-      ? page
-      : "home"
+  const glitchKey: PageGlitchKey = page
   const publicPage =
-    glitchKey === "projects" ? (
+    isPortfolioSection(glitchKey) ? (
+      <PortfolioSectionPage sectionKey={glitchKey} site={site} />
+    ) : glitchKey === "projects" ? (
       <ProjectsPage projects={projects} site={site} />
     ) : glitchKey === "about" ? (
       <AboutPage site={site} />
@@ -1720,7 +1772,7 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
       <PageGlitchTransition
         key={glitchKey}
         pageKey={glitchKey}
-        pageTitle={site.navigation[glitchKey]}
+        pageTitle={navigationLabel(glitchKey, site)}
         accessibilityLabel={
           site.transitions?.accessibilityLabel || defaultSiteContent.transitions.accessibilityLabel
         }

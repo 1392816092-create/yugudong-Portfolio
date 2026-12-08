@@ -7,6 +7,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 
 import { visualReadyEvent } from "../components/initial-sync-screen"
+import type { PortfolioSectionKey } from "@/portfolio-sections"
 
 export type PageGlitchKey =
   | "home"
@@ -15,6 +16,7 @@ export type PageGlitchKey =
   | "experience"
   | "contact"
   | "project-detail"
+  | PortfolioSectionKey
 
 type PageGlitchTransitionProps = {
   pageKey: PageGlitchKey
@@ -45,7 +47,7 @@ function preparePageClone(source: HTMLElement) {
   clone.style.top = `${Math.round(sourceTop)}px`
 
   clone.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"))
-  clone.querySelectorAll(".skip-link, .ambient-field").forEach((element) => element.remove())
+  clone.querySelectorAll(".skip-link, .ambient-field, iframe").forEach((element) => element.remove())
   clone
     .querySelectorAll("a, button, input, textarea, select, video, audio")
     .forEach((element) => element.setAttribute("tabindex", "-1"))
