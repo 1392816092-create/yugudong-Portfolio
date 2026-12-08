@@ -1,0 +1,124 @@
+:root {
+  --portfolio-nav-height: 76px;
+  --portfolio-paper: #fcfcfa;
+  --portfolio-blue: #304a62;
+  --portfolio-teal: #30666b;
+}
+
+.portfolio-navigation-header {
+  --nav-link-color: var(--portfolio-blue);
+  --nav-link-emphasis: var(--portfolio-teal);
+  --nav-link-background: #eaf1ef;
+  --nav-link-indicator: var(--portfolio-teal);
+  --nav-focus: var(--portfolio-teal);
+  --nav-divider: #dce4e4;
+  box-sizing: border-box;
+  display: grid;
+  height: var(--portfolio-nav-height);
+  padding: 0 max(20px, 3.1vw);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 24px);
+}
+
+.portfolio-navigation-header[data-nav-theme="director"],
+.portfolio-edition:not([data-page="admin"]) .portfolio-navigation-header {
+  --nav-link-color: var(--portfolio-ink);
+  --nav-link-emphasis: var(--portfolio-cobalt);
+  --nav-link-background: var(--portfolio-ice);
+  --nav-link-indicator: var(--portfolio-cobalt);
+  --nav-focus: var(--portfolio-cobalt);
+  --nav-divider: var(--portfolio-rule);
+  color: var(--portfolio-muted);
+}
+
+.portfolio-navigation-brand { justify-self: start; }
+
+.portfolio-navigation {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 0.54vw, 10px);
+}
+
+.portfolio-navigation a {
+  position: relative;
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 clamp(6px, 0.75vw, 13px);
+  place-items: center;
+  border-radius: 5px;
+  color: var(--nav-link-color);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.portfolio-navigation a:hover,
+.portfolio-navigation a[aria-current] {
+  color: var(--nav-link-emphasis);
+  background: var(--nav-link-background);
+}
+
+.portfolio-navigation a[aria-current]::after {
+  position: absolute;
+  inset: auto 9px 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--nav-link-indicator);
+  content: "";
+}
+
+.portfolio-navigation-header .portfolio-navigation a:focus-visible {
+  outline: 2px solid var(--nav-focus);
+  outline-offset: 1px;
+}
+
+.portfolio-navigation-meta { justify-self: end; }
+
+@media (max-width: 1260px) {
+  .portfolio-navigation-status { display: none; }
+}
+
+@media (max-width: 1040px) {
+  .portfolio-navigation-header { grid-template-columns: auto minmax(0, 1fr); }
+  .portfolio-navigation-meta { display: none; }
+}
+
+@media (max-width: 760px) {
+  :root { --portfolio-nav-height: 104px; }
+
+  .portfolio-navigation-header {
+    padding: 0 14px 4px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 48px minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .portfolio-navigation {
+    display: grid;
+    align-self: stretch;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 1px;
+    padding-top: 2px;
+    border-top: 1px solid var(--nav-divider);
+  }
+
+  .portfolio-navigation a {
+    min-width: 0;
+    margin-inline: 2px;
+    padding-inline: 4px;
+    grid-column: auto;
+    font-size: clamp(11px, 2.9vw, 13.5px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-navigation a:nth-child(n + 5) { grid-column: auto; }
+  .portfolio-navigation a[aria-current]::after { inset-inline: 14px; }
+}

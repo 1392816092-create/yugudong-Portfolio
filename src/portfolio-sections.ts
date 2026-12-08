@@ -9,12 +9,6 @@ export const portfolioSections = {
     description: "个人影像作品与导演创作笔记。",
     emptyMessage: "暂无个人视频。",
   },
-  visuals: {
-    path: "/visuals",
-    title: "视觉作品",
-    description: "按系列展示人物、场景与风格探索。",
-    emptyMessage: "暂无图片系列。",
-  },
   prompts: {
     path: "/prompts",
     title: "提示词库",

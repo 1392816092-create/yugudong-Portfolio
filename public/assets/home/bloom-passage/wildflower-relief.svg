@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 440" width="1600" height="440" preserveAspectRatio="none">
+  <!-- Distant cut-paper slopes and flower shadows, leaving the valley's low saddle open. -->
+  <defs>
+    <g id="sprig">
+      <path fill="none" stroke="currentColor" stroke-width="2.1" d="M0 98Q9 59-2 16m9 54Q17 51 28 48M8 58Q-8 38-24 39"/>
+      <path fill="currentColor" d="M-2 19C-25 12-27 0-16 5c2-8 6-5 12 0 7-8 15-6 14 1 9-2 12 5 2 10-5 3-8 4-14 3ZM-20 44c-16 3-27-2-27-8 1-4 9-3 14-3-3-4 2-7 7-4 8-2 14 7 9 12Zm45 3c-5-9 1-14 7-11 4-5 9-2 10 2 9 0 9 6 2 10-4 3-10 2-19-1ZM7 75c-24-2-31-10-32-19 12 1 25 5 32 19Z"/>
+    </g>
+    <g id="spire">
+      <path stroke="currentColor" fill="none" stroke-width="2" d="M0 118C9 85 22 49 22 8"/>
+      <path fill="currentColor" d="M20 18C8 5 16-4 24 0c8 4 5 11-4 18Zm0 20C4 31 6 22 13 22c7-2 9 8 7 16Zm1 9c2-14 17-23 23-16 3 6-7 13-23 16Zm-4 15C2 55-5 45 1 43c14-4 16 12 16 19Zm-4 14c5-17 18-22 25-19 3 8-9 17-25 19ZM5 98C-15 87-20 77-16 69-3 71 6 88 5 98Z"/>
+    </g>
+  </defs>
+  <g fill="#7896c9" color="#7896c9" opacity=".41">
+    <path d="M0 178c54 2 97-18 132-10 51-53 142-34 201-5 96 46 104 116 280 143 24 4 44 9 66 15-94 14-230 15-333 42H0Zm1600-6c-58-6-91 14-137-8-67-10-126 8-173 22-86 33-131 100-273 132 105 11 252-10 386 44h197Z"/>
+    <use href="#sprig" transform="translate(77 104) scale(.64 .72)"/>
+    <use href="#spire" transform="translate(131 126) scale(.47 .47)"/>
+    <use href="#sprig" transform="translate(250 105) scale(.51 .62)"/>
+    <use href="#spire" transform="translate(307 110) scale(.74 .71)"/>
+    <use href="#sprig" transform="translate(393 183) scale(.51 .56)"/>
+    <use href="#sprig" transform="translate(1491 146) scale(.72 .43)"/>
+    <use href="#spire" transform="translate(1391 109) scale(.57 .66)"/>
+    <use href="#sprig" transform="translate(1340 119) scale(.82 .70)"/>
+    <use href="#spire" transform="translate(1214 165) scale(.52 .58)"/>
+  </g>
+  <g fill="#5d79b5" color="#5d79b5" opacity=".43">
+    <path d="M0 275c68-3 124-30 181-27 98-5 156 45 243 70 86 24 162 20 240 31-54 3-83 16-105 30l-46 61H0Zm1600-24c-75-12-137 10-210 15-52 9-94 36-158 51-80 20-141 2-183 25 106 6 227 35 270 98h281Z"/>
+    <use href="#sprig" transform="translate(43 200) scale(.81 .91)"/>
+    <use href="#spire" transform="translate(211 190) scale(.77 .65)"/>
+    <use href="#sprig" transform="translate(331 256) scale(.72 .62)"/>
+    <use href="#spire" transform="translate(1442 185) scale(.79 .76)"/>
+    <use href="#sprig" transform="translate(1291 252) scale(.59 .60)"/>
+  </g>
+</svg>

@@ -2,45 +2,27 @@
 
 import {
   useEffect,
-  useRef,
   useState,
-  type CSSProperties,
   type FormEvent,
-  type RefObject,
+  type ReactNode,
 } from "react"
 
 import { projects as builtInProjects, type GalleryItem, type PortfolioProject } from "@/data"
-import { DataStarfield } from "@/DataStarfield"
+import { mediaUrl } from "@/media-base"
 import { BlurText } from "@/BlurText"
-import { HomeParticleField } from "@/HomeParticleField"
-import { PageGlitchTransition, type PageGlitchKey } from "@/PageGlitchTransition"
-import { PointerDataFlow } from "@/PointerDataFlow"
+import { HomeBloomHero } from "@/HomeBloomHero"
+import { LiveHome } from "@/live-home/LiveHome"
+import { mainNavigation, navigationLabel, type PublicPortfolioPage } from "@/portfolio-navigation"
 import { isPortfolioSection, portfolioSections, type PortfolioSectionKey } from "@/portfolio-sections"
-import { defaultSiteContent, type SiteContent } from "@/site-content"
+import { defaultSiteContent, withFloralHomeDefaults, type SiteContent } from "@/site-content"
+import { botanicalPlates, continuityPlates, homeMediaFields, homeSceneEdition, terracePlates } from "@/floral-edition"
 
-const mainNavigation = [
-  ["home", "/"],
-  ["projects", "/projects"],
-  ["director", portfolioSections.director.path],
-  ["visuals", portfolioSections.visuals.path],
-  ["prompts", portfolioSections.prompts.path],
-  ["about", "/about"],
-  ["experience", "/experience"],
-  ["contact", "/contact"],
-] as const
+export type PortfolioPage = PublicPortfolioPage | "project" | "admin" | "notfound"
 
-type PublicPortfolioPage = (typeof mainNavigation)[number][0]
-export type PortfolioPage = PublicPortfolioPage | "project" | "admin"
-
-function navigationLabel(key: PublicPortfolioPage, site: SiteContent) {
-  return isPortfolioSection(key) ? portfolioSections[key].title : site.navigation[key]
-}
-
-function Icon({ name }: { name: "arrow" | "back" | "menu" | "close" | "download" }) {
+function Icon({ name }: { name: "arrow" | "back" | "close" | "download" }) {
   const path = {
     arrow: "M7 17 17 7M8 7h9v9",
     back: "m14.5 6-6 6 6 6M9 12h10",
-    menu: "M5 8h14M5 16h14",
     close: "m6 6 12 12M18 6 6 18",
     download: "M12 3v12m0 0 5-5m-5 5-5-5M5 21h14",
   }[name]
@@ -48,16 +30,6 @@ function Icon({ name }: { name: "arrow" | "back" | "menu" | "close" | "download"
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d={path} />
     </svg>
-  )
-}
-
-function AmbientField({ starfield = false }: { starfield?: boolean }) {
-  return (
-    <div className="ambient-field" aria-hidden="true">
-      {starfield && <DataStarfield />}
-      <span className="ambient-light ambient-light--pointer" />
-      <span className="ambient-light ambient-light--drift" />
-    </div>
   )
 }
 
@@ -124,9 +96,7 @@ function ProjectPage({
 
   return (
     <div className="project-page">
-      <a className="skip-link" href="#main-content">跳到主要内容</a>
-      <AmbientField starfield />
-      <PointerDataFlow mode="ambient" />
+      <SiteHeader activePath="/projects" site={site} inProject />
       <header className="project-topbar">
         <a className="project-back" href="/projects">
           <Icon name="back" /> {site.projectDetail.backLink}
@@ -169,6 +139,7 @@ function ProjectPage({
           </div>
         </header>
 
+        <div className="edition-paper project-archive-body">
         {project.trailer && (
           <section className="project-section project-section--trailer" id="trailer">
             <header className="project-section-header">
@@ -181,7 +152,7 @@ function ProjectPage({
               controlsList="nodownload noremoteplayback"
               disablePictureInPicture
               playsInline
-              preload="metadata"
+              preload="none"
               poster={project.cover}
               onContextMenu={(event) => event.preventDefault()}
             >
@@ -194,12 +165,6 @@ function ProjectPage({
         {project.characters.length > 0 && <Gallery title={site.projectDetail.charactersTitle} note={site.projectDetail.charactersEyebrow} items={project.characters} shape="portrait" closeText={site.projectDetail.closeLightbox} />}
         {project.scenes.length > 0 && <Gallery title={site.projectDetail.scenesTitle} note={site.projectDetail.scenesEyebrow} items={project.scenes} shape="scene" closeText={site.projectDetail.closeLightbox} />}
 
-        <section className="project-notes">
-          <p className="section-label">{site.projectDetail.notesEyebrow}</p>
-          <h2>{project.notes ? site.projectDetail.notesTitle : site.projectDetail.missingNotesTitle}</h2>
-          <p>{project.notes || site.projectDetail.missingNotes}</p>
-        </section>
-
         <nav className="project-switcher" aria-label="切换项目">
           <a href={projectHref(previous.slug)}>
             <span>{site.projectDetail.previousLink}</span>
@@ -210,59 +175,78 @@ function ProjectPage({
             <strong>{next.title}</strong>
           </a>
         </nav>
+        </div>
       </main>
+      <SiteFooter site={site} />
     </div>
   )
 }
 
-function SiteHeader({ activePath, site }: { activePath: string; site: SiteContent }) {
-  const [menuOpen, setMenuOpen] = useState(false)
+function SiteHeader({ activePath, site, inProject = false }: { activePath: string; site: SiteContent; inProject?: boolean }) {
+  const [clock, setClock] = useState("")
+
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Shanghai",
+    })
+    function updateClock() { setClock(formatter.format(new Date())) }
+    updateClock()
+    const timer = window.setInterval(updateClock, 30_000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   return (
     <>
       <a className="skip-link" href="#main-content">跳到主要内容</a>
-      <AmbientField starfield={activePath !== "/"} />
-      {activePath !== "/" && <PointerDataFlow mode="ambient" />}
-      <header className={`site-header${activePath === "/" ? " site-header--home" : ""}`}>
-      <a className="site-name" href="/">
-        <strong>{site.identity.name}</strong>
-        <small>{site.identity.englishName}</small>
-      </a>
-      <span className="site-role">{site.identity.role}</span>
-      <nav className="site-nav" aria-label="主导航">
-        {mainNavigation.map(([key, href]) => (
-          <a className={activePath === href ? "is-active" : undefined} href={href} key={href} aria-current={activePath === href ? "page" : undefined}>
-            {navigationLabel(key, site)}
-          </a>
-        ))}
-      </nav>
-      <button
-        className="menu-button"
-        type="button"
-        onClick={() => setMenuOpen((open) => !open)}
-        aria-label={menuOpen ? "关闭导航" : "打开导航"}
-        aria-expanded={menuOpen}
-        aria-controls={menuOpen ? "site-mobile-menu" : undefined}
-      >
-        <Icon name={menuOpen ? "close" : "menu"} />
-      </button>
-      {menuOpen && (
-        <nav className="mobile-menu" id="site-mobile-menu" aria-label="移动端导航">
+      <header className="edition-header portfolio-navigation-header">
+        <a className="edition-brand portfolio-navigation-brand" href="/" aria-label={`${site.identity.name} · ${navigationLabel("home", site)}`}>
+          <strong>{site.identity.name}</strong>
+          <span>STUDIO.</span>
+        </a>
+        <nav className="portfolio-navigation" aria-label="主导航">
           {mainNavigation.map(([key, href]) => (
             <a
-              className={activePath === href ? "is-active" : undefined}
               href={href}
               key={href}
-              aria-current={activePath === href ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
+              aria-current={activePath === href ? (inProject ? "location" : "page") : undefined}
             >
               {navigationLabel(key, site)}
             </a>
           ))}
         </nav>
-      )}
+        <div className="edition-header-right portfolio-navigation-meta">
+          <span className="edition-role portfolio-navigation-status">{site.identity.role}</span>
+          <span className="edition-time">{clock ? `${clock} GMT +8` : "GMT +8"}</span>
+          <a className="edition-admin-link" href="/admin">{site.footer.adminLink}</a>
+        </div>
       </header>
     </>
+  )
+}
+
+function PageMasthead({ label, title, description, archiveIndex = false, action }: {
+  label?: string
+  title: ReactNode
+  description?: string
+  archiveIndex?: boolean
+  action?: ReactNode
+}) {
+  const mastheadLabel = label && <p className="section-label">{label}</p>
+
+  return (
+    <header className={archiveIndex ? "edition-masthead edition-masthead--archive" : "edition-masthead"}>
+      <div className="edition-masthead-inner">
+        <div>
+          {!archiveIndex && mastheadLabel}
+          <h1>{title}</h1>
+          {archiveIndex && mastheadLabel}
+        </div>
+        <div className="edition-masthead-aside">
+          {description && <p className="edition-masthead-description">{description}</p>}
+          {action && <div className="edition-masthead-action">{action}</div>}
+        </div>
+      </div>
+    </header>
   )
 }
 
@@ -270,248 +254,83 @@ function SiteFooter({ site }: { site: SiteContent }) {
   return (
     <footer className="site-footer">
       <span>{site.footer.copyright.replace("{year}", String(new Date().getFullYear()))}</span>
-      <a href="/admin">{site.footer.adminLink}</a>
+      <span aria-hidden="true" />
       <span>{site.footer.portfolio}</span>
     </footer>
   )
 }
 
-const optimizedHomeImages: Record<string, { avif: string; webp: string }> = {
-  "/assets/home/base.png": {
-    avif:
-      "/assets/home/optimized-v1/base-1600.avif 1600w, /assets/home/optimized-v1/base-2560.avif 2560w, /assets/home/optimized-v1/base-3840.avif 3840w",
-    webp:
-      "/assets/home/optimized-v1/base-1600.webp 1600w, /assets/home/optimized-v1/base-2560.webp 2560w, /assets/home/optimized-v1/base-3840.webp 3840w",
-  },
-  "/assets/home/reveal.png": {
-    avif:
-      "/assets/home/optimized-v1/reveal-1600.avif 1600w, /assets/home/optimized-v1/reveal-2560.avif 2560w, /assets/home/optimized-v1/reveal-3840.avif 3840w",
-    webp:
-      "/assets/home/optimized-v1/reveal-1600.webp 1600w, /assets/home/optimized-v1/reveal-2560.webp 2560w, /assets/home/optimized-v1/reveal-3840.webp 3840w",
-  },
+function MainPage({ site }: { site: SiteContent }) {
+  // Home is the deployed cover (tree reveal + ambient field), migrated verbatim.
+  return <LiveHome site={site} />
 }
 
-function HomeRevealPicture({
-  src,
-  alt,
-  className,
-  imageRef,
-  fetchPriority = "auto",
-  onLoad,
-  onError,
-}: {
-  src: string
-  alt: string
-  className: string
-  imageRef?: RefObject<HTMLImageElement | null>
-  fetchPriority?: "high" | "low" | "auto"
-  onLoad?: () => void
-  onError?: () => void
-}) {
-  const optimized = optimizedHomeImages[src]
-  const image = (
-    <img
-      ref={imageRef}
-      className={className}
-      src={src}
-      alt={alt}
-      draggable={false}
-      decoding="async"
-      fetchPriority={fetchPriority}
-      onLoad={onLoad}
-      onError={onError}
-    />
-  )
+const commerceVideos = (
+[
+  { slug: "zhubingren", title: "朱炳仁铜", note: "品牌短片", duration: "0′58″", poster: "/assets/commerce/zhubingren.jpg", video: "/media/commerce/zhubingren.mp4" },
+  { slug: "commerce-1030", title: "10.30 电商短片", note: "AI 电商视频", duration: "2′55″", poster: "/assets/commerce/commerce-1030.jpg", video: "/media/commerce/commerce-1030.mp4" },
+  { slug: "commerce-1106", title: "11.06 电商短片", note: "AI 电商视频", duration: "6′00″", poster: "/assets/commerce/commerce-1106.jpg", video: "/media/commerce/commerce-1106.mp4" },
+  { slug: "commerce-1105", title: "11.05 电商短片", note: "AI 电商视频", duration: "2′33″", poster: "/assets/commerce/commerce-1105.jpg", video: "/media/commerce/commerce-1105.mp4" },
+] as const
+).map((item) => ({ ...item, video: mediaUrl(item.video) }))
 
-  if (!optimized) return image
+function CommerceSection() {
+  const [active, setActive] = useState<(typeof commerceVideos)[number] | null>(null)
+
+  useEffect(() => {
+    if (!active) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActive(null)
+    }
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKey)
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      document.body.style.overflow = previous
+    }
+  }, [active])
 
   return (
-    <picture className="home-reveal-picture">
-      <source type="image/avif" srcSet={optimized.avif} sizes="100vw" />
-      <source type="image/webp" srcSet={optimized.webp} sizes="100vw" />
-      {image}
-    </picture>
-  )
-}
-
-function HomeRevealHero({ site }: { site: SiteContent }) {
-  const heroRef = useRef<HTMLElement>(null)
-  const baseImageRef = useRef<HTMLImageElement>(null)
-  const [baseReady, setBaseReady] = useState(false)
-  const [revealRequested, setRevealRequested] = useState(false)
-  const [revealReady, setRevealReady] = useState(false)
-
-  useEffect(() => {
-    setBaseReady(false)
-    setRevealRequested(false)
-    setRevealReady(false)
-    const image = baseImageRef.current
-    if (image?.complete && image.naturalWidth > 0) setBaseReady(true)
-  }, [site.home.baseImage, site.home.revealImage])
-
-  useEffect(() => {
-    if (!baseReady) return
-    const hero = heroRef.current
-    if (!hero) return
-
-    const requestReveal = () => setRevealRequested(true)
-    const timer = window.setTimeout(requestReveal, 320)
-    hero.addEventListener("pointermove", requestReveal, { once: true, passive: true })
-    return () => {
-      window.clearTimeout(timer)
-      hero.removeEventListener("pointermove", requestReveal)
-    }
-  }, [baseReady])
-
-  useEffect(() => {
-    const hero = heroRef.current
-    if (!hero) return
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)")
-    if (reducedMotion.matches || !finePointer.matches) return
-
-    let targetX = -999
-    let targetY = -999
-    let currentX = -999
-    let currentY = -999
-    let frame = 0
-    let movementTimer = 0
-
-    const render = () => {
-      currentX += (targetX - currentX) * 0.085
-      currentY += (targetY - currentY) * 0.085
-      hero.style.setProperty("--reveal-x", `${currentX}px`)
-      hero.style.setProperty("--reveal-y", `${currentY}px`)
-      if (Math.abs(targetX - currentX) > 0.15 || Math.abs(targetY - currentY) > 0.15) {
-        frame = window.requestAnimationFrame(render)
-      } else {
-        frame = 0
-      }
-    }
-
-    const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return
-      const bounds = hero.getBoundingClientRect()
-      targetX = event.clientX - bounds.left
-      targetY = event.clientY - bounds.top
-      if (currentX < -900) {
-        currentX = targetX
-        currentY = targetY
-      }
-      hero.classList.add("is-data-active", "is-data-moving")
-      window.clearTimeout(movementTimer)
-      movementTimer = window.setTimeout(() => hero.classList.remove("is-data-moving"), 120)
-      if (!frame) frame = window.requestAnimationFrame(render)
-    }
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true })
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove)
-      window.clearTimeout(movementTimer)
-      hero.classList.remove("is-data-active", "is-data-moving")
-      if (frame) window.cancelAnimationFrame(frame)
-    }
-  }, [])
-
-  const imageStyle = {
-    "--home-image-position": site.home.imagePosition,
-    "--home-image-position-mobile": site.home.mobileImagePosition,
-  } as CSSProperties
-
-  return (
-    <section
-      className={`home-reveal${revealReady ? " is-reveal-ready" : ""}`}
-      ref={heroRef}
-      style={imageStyle}
-    >
-      <div className="home-reveal-media">
-        <HomeRevealPicture
-          className="home-reveal-image home-reveal-image--base"
-          src={site.home.baseImage}
-          alt={site.home.baseImageAlt}
-          imageRef={baseImageRef}
-          fetchPriority="high"
-          onLoad={() => setBaseReady(true)}
-          onError={() => setBaseReady(true)}
-        />
-        {revealRequested && (
-          <div className="home-reveal-layer">
-            <HomeRevealPicture
-              className="home-reveal-image"
-              src={site.home.revealImage}
-              alt={site.home.revealImageAlt}
-              fetchPriority="low"
-              onLoad={() => setRevealReady(true)}
-            />
-          </div>
-        )}
-        {revealReady && (
-          <div className="home-reveal-fragments" aria-hidden="true">
-            {[0, 1, 2].map((index) => (
-              <div className={`home-reveal-fragment home-reveal-fragment--${index + 1}`} key={index}>
-                <HomeRevealPicture
-                  className="home-reveal-image"
-                  src={site.home.revealImage}
-                  alt=""
-                  fetchPriority="low"
-                />
-              </div>
-            ))}
-          </div>
-        )}
+    <section className="commerce" aria-labelledby="commerce-title">
+      <header className="commerce-head">
+        <div>
+          <p className="section-label">02 / Commerce Films</p>
+          <h2 id="commerce-title">AI电商视频作品</h2>
+        </div>
+        <p>面向电商与品牌的竖屏短片，从脚本、分镜到生成与剪辑由我独立完成。</p>
+      </header>
+      <div className="commerce-grid">
+        {commerceVideos.map((item) => (
+          <button className="commerce-card" key={item.slug} type="button" onClick={() => setActive(item)}>
+            <span className="commerce-frame">
+              <img src={item.poster} alt={`${item.title} 画面`} loading="lazy" />
+              <span className="commerce-play" aria-hidden="true">
+                <svg viewBox="0 0 16 18" width="11" height="12" aria-hidden="true"><path d="M2 1.6v14.8L14.5 9z" fill="currentColor" /></svg>
+              </span>
+              <span className="commerce-duration">{item.duration}</span>
+            </span>
+            <span className="commerce-meta">
+              <strong>{item.title}</strong>
+              <em>{item.note}</em>
+            </span>
+          </button>
+        ))}
       </div>
-      {baseReady && (
-        <>
-          <HomeParticleField />
-          <PointerDataFlow mode="reveal" />
-        </>
-      )}
-
-      <div className="home-reveal-index" aria-hidden="true">
-        <span>{site.identity.portfolioLabel}</span>
-        <span>{site.identity.year}</span>
-      </div>
-
-      <div className="home-reveal-title">
-        <p className="home-reveal-eyebrow">{site.identity.englishName}</p>
-        <h1>
-          <BlurText
-            text={site.identity.name}
-            animateBy="characters"
-            delay={170}
-            direction="top"
+      {active && (
+        <div className="commerce-player" role="dialog" aria-modal="true" aria-label={active.title} onClick={() => setActive(null)}>
+          <button className="commerce-player-close" type="button" onClick={() => setActive(null)} aria-label="关闭">×</button>
+          <video
+            src={active.video}
+            poster={active.poster}
+            controls
+            autoPlay
+            playsInline
+            onClick={(event) => event.stopPropagation()}
           />
-        </h1>
-      </div>
-
-      <div className="home-reveal-positioning">
-        <span aria-hidden="true">AIGC / DIRECTION</span>
-        <p>{site.home.description}</p>
-      </div>
-
-      <div className="home-reveal-entry">
-        <p className="home-reveal-hint">
-          <span aria-hidden="true" />
-          {site.home.revealHint}
-        </p>
-        <a className="home-reveal-action" href="/projects">
-          <span>{site.home.cta}</span>
-          <Icon name="arrow" />
-        </a>
-      </div>
+        </div>
+      )}
     </section>
-  )
-}
-
-function MainPage({ site }: { site: SiteContent; projects: PortfolioProject[] }) {
-  return (
-    <div className="portfolio-site">
-      <SiteHeader activePath="/" site={site} />
-      <main id="main-content">
-        <HomeRevealHero site={site} />
-      </main>
-    </div>
   )
 }
 
@@ -520,40 +339,42 @@ function ProjectsPage({ projects, site }: { projects: PortfolioProject[]; site: 
     <div className="portfolio-site">
       <SiteHeader activePath="/projects" site={site} />
       <main className="page-main" id="main-content">
-        <section className="works" id="works">
-          <header className="section-heading">
-            <div>
-              <p className="section-label">{site.projects.eyebrow}</p>
-              <h2>
-                <BlurText
-                  text={site.projects.title}
-                  animateBy="characters"
-                  delay={90}
-                  direction="top"
-                />
-              </h2>
-            </div>
-            <p>{site.projects.descriptionPrefix} {projects.length} {site.projects.descriptionSuffix}</p>
-          </header>
+        <PageMasthead
+          archiveIndex
+          label={site.projects.eyebrow}
+          title={
+            <BlurText
+              text={site.projects.title}
+              animateBy="characters"
+              delay={60}
+              stepDuration={0.25}
+              animationFrom={{ filter: "blur(6px)", opacity: 0.5, y: -12 }}
+              wrap
+            />
+          }
+          description={`${site.projects.descriptionPrefix} ${projects.length} ${site.projects.descriptionSuffix}`}
+        />
+        <section className="works edition-work-index" id="works" aria-label={site.projects.title}>
           <div className="works-grid">
             {projects.map((project, index) => (
               <article className="work-card" key={project.slug}>
                 <a className="work-cover" href={projectHref(project.slug)}>
                   <img src={project.cover} alt={project.title} loading="lazy" />
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 </a>
                 <div className="work-info">
                   <p>{project.category} / {project.year}</p>
                   <h3><a href={projectHref(project.slug)}>{project.title}</a></h3>
                   <div>
-                    <a href={projectHref(project.slug)}>{site.projects.detailLink}</a>
-                    {project.watchUrl && <a href={project.watchUrl} target="_blank" rel="noreferrer">{site.projects.watchLink}</a>}
+                    <a href={projectHref(project.slug)}>{site.projects.detailLink} <Icon name="arrow" /></a>
+                    {project.watchUrl && <a href={project.watchUrl} target="_blank" rel="noreferrer">{site.projects.watchLink} <Icon name="arrow" /></a>}
                   </div>
                 </div>
               </article>
             ))}
           </div>
         </section>
+        <CommerceSection />
       </main>
       <SiteFooter site={site} />
     </div>
@@ -569,24 +390,103 @@ function PortfolioSectionPage({ sectionKey, site }: { sectionKey: PortfolioSecti
       <SiteHeader activePath={section.path} site={site} />
       <main className="page-main" id="main-content">
         {isPromptLibrary ? (
-          <iframe
-            className="prompt-library-frame"
-            src="/prompt-library/index.html"
-            title="创作档案 · 提示词资料库"
-            allow="clipboard-write"
-          />
+          <>
+            <h1 className="sr-only">{section.title}</h1>
+            <iframe
+              className="prompt-library-frame"
+              src="/prompt-library/index.html"
+              title="创作档案 · 提示词资料库"
+              allow="clipboard-write"
+            />
+          </>
         ) : (
-          <section className="works portfolio-section" aria-labelledby="portfolio-section-title">
-            <header className="section-heading">
-              <h1 id="portfolio-section-title">{section.title}</h1>
-              <p>{section.description}</p>
-            </header>
-            <p className="portfolio-section-empty">{section.emptyMessage}</p>
-          </section>
+          <>
+            <PageMasthead title={<BlurText text={section.title} animateBy="characters" delay={75} />} description={section.description} />
+            <section className="edition-paper edition-empty" aria-label={section.title}>
+              <p>{section.emptyMessage}</p>
+              <a href="/projects">{site.navigation.projects} <Icon name="arrow" /></a>
+            </section>
+          </>
         )}
       </main>
       {!isPromptLibrary && <SiteFooter site={site} />}
     </div>
+  )
+}
+
+function employmentKey(company: string, role: string, period: string) {
+  const dates = period.replace(/\b(\d{4}\.\d{2})\.\d{2}\b/g, "$1").replace(/\s/g, "")
+  return JSON.stringify([company.trim(), role.trim(), dates])
+}
+
+function AboutExperience({ site }: { site: SiteContent }) {
+  const { experience, about: { resume } } = site
+  const resumeWork = new Map(resume.work.map((item) => [employmentKey(item.company, item.role, item.period), item]))
+  const experienceKeys = new Set(experience.work.map((item) => employmentKey(item.title, item.subtitle, item.period)))
+  const jobs = [
+    ...experience.work.map((item) => ({
+      ...item,
+      bullets: resumeWork.get(employmentKey(item.title, item.subtitle, item.period))?.bullets ?? [],
+    })),
+    ...resume.work
+      .filter((item) => !experienceKeys.has(employmentKey(item.company, item.role, item.period)))
+      .map((item) => ({ title: item.company, subtitle: item.role, period: item.period, description: "", bullets: item.bullets })),
+  ]
+
+  // The newer resume supplies the public degree when both records cover the same school and dates.
+  const schoolKey = (school: string, period: string) => JSON.stringify([school.trim(), period.replace(/\s/g, "")])
+  const resumeSchools = new Set(resume.education.map((item) => schoolKey(item.school, item.period)))
+  const education = [
+    ...resume.education.map((item) => ({ title: item.school, period: item.period, subtitle: "", description: item.degree })),
+    ...experience.education.filter((item) => !resumeSchools.has(schoolKey(item.title, item.period))),
+  ]
+
+  return (
+    <section className="process about-experience" id="experience" aria-labelledby="experience-heading">
+      <header className="section-heading">
+        <div>
+          <p className="section-label">{experience.eyebrow}</p>
+          <h2 id="experience-heading">{experience.title}</h2>
+        </div>
+        <p>{experience.description}</p>
+      </header>
+
+      <section className="experience-group" aria-labelledby="work-history-heading">
+        <h3 className="section-label" id="work-history-heading">{experience.workLabel}</h3>
+        <div className="process-list">
+          {jobs.map((item, index) => (
+            <article key={`${item.title}-${index}`}>
+              <span>{item.period}</span>
+              <h4>{item.title}{item.subtitle && <small>{item.subtitle}</small>}</h4>
+              <div className="experience-entry-copy">
+                {item.description && <p>{item.description}</p>}
+                {item.bullets.length > 0 && (
+                  item.description ? (
+                    <details className="experience-details">
+                      <summary>查看职责明细</summary>
+                      <ul>{item.bullets.map((bullet, bulletIndex) => <li key={bulletIndex}>{bullet}</li>)}</ul>
+                    </details>
+                  ) : <ul>{item.bullets.map((bullet, bulletIndex) => <li key={bulletIndex}>{bullet}</li>)}</ul>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="experience-group" aria-labelledby="education-history-heading">
+        <h3 className="section-label" id="education-history-heading">{experience.educationLabel}</h3>
+        <div className="process-list">
+          {education.map((item, index) => (
+            <article key={`${item.title}-${index}`}>
+              <span>{item.period}</span>
+              <h4>{item.title}{item.subtitle && <small>{item.subtitle}</small>}</h4>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </section>
   )
 }
 
@@ -595,27 +495,36 @@ function AboutPage({ site }: { site: SiteContent }) {
     <div className="portfolio-site">
       <SiteHeader activePath="/about" site={site} />
       <main className="page-main" id="main-content">
+        <PageMasthead
+          label={site.about.eyebrow}
+          title={
+            <>
+              <BlurText text={site.about.titleLine1} animateBy="characters" delay={90} wrap />
+              <BlurText text={site.about.titleLine2} animateBy="characters" delay={70} startDelay={270} wrap />
+            </>
+          }
+          description={site.about.lead}
+          action={
+            <a className="masthead-resume" href={site.about.resume.file} download="余国栋_AIGC执行导演.pdf">
+              <span className="masthead-resume__text">
+                <strong>{site.about.resume.downloadLabel}</strong>
+                <em>PDF · 2026 版 · 完整履历与项目</em>
+              </span>
+              <Icon name="download" />
+            </a>
+          }
+        />
+        <div className="edition-paper">
         <section className="about" id="about">
-          <p className="section-label">{site.about.eyebrow}</p>
           <div className="about-grid">
-            <h2>
-              <BlurText
-                text={site.about.titleLine1}
-                animateBy="characters"
-                delay={90}
-                direction="top"
-              />
-              <br />
-              <BlurText
-                text={site.about.titleLine2}
-                animateBy="characters"
-                delay={70}
-                direction="top"
-                startDelay={270}
-              />
-            </h2>
-            <div>
-              <p className="about-lead">{site.about.lead}</p>
+            <figure className="edition-portrait">
+              <img src="/home-reference/media/creator-portrait-photo-v10.webp" width={1122} height={1402} alt={site.identity.name} />
+              <figcaption>
+                <strong>{site.identity.name}</strong>
+                <span>{site.identity.englishName}</span>
+              </figcaption>
+            </figure>
+            <div className="edition-about-copy">
               <p>{site.about.body}</p>
               <dl>
                 {site.about.facts.map((fact, index) => (
@@ -625,6 +534,7 @@ function AboutPage({ site }: { site: SiteContent }) {
             </div>
           </div>
         </section>
+        <AboutExperience site={site} />
         <section className="practice">
           <header className="section-heading section-heading--light">
             <div>
@@ -664,51 +574,16 @@ function AboutPage({ site }: { site: SiteContent }) {
           </div>
 
           <section className="resume-group">
-            <p className="section-label">{site.about.resume.workLabel}</p>
-            <div className="resume-work-list">
-              {site.about.resume.work.map((item, index) => (
-                <article key={`${item.company}-${index}`}>
-                  <time>{item.period}</time>
-                  <div className="resume-work-heading">
-                    <h3>{item.company}</h3>
-                    <p>{item.role}</p>
-                  </div>
-                  <ul>
-                    {item.bullets.map((bullet, bulletIndex) => (
-                      <li key={`${item.company}-bullet-${bulletIndex}`}>{bullet}</li>
-                    ))}
-                  </ul>
+            <p className="section-label">{site.about.resume.toolsLabel}</p>
+            <div className="resume-tools-list">
+              {site.about.resume.tools.map((item, index) => (
+                <article key={`${item.label}-${index}`}>
+                  <h3>{item.label}</h3>
+                  <p>{item.description}</p>
                 </article>
               ))}
             </div>
           </section>
-
-          <div className="resume-split">
-            <section className="resume-group">
-              <p className="section-label">{site.about.resume.educationLabel}</p>
-              <div className="resume-education-list">
-                {site.about.resume.education.map((item, index) => (
-                  <article key={`${item.school}-${index}`}>
-                    <time>{item.period}</time>
-                    <h3>{item.school}</h3>
-                    <p>{item.degree}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            <section className="resume-group">
-              <p className="section-label">{site.about.resume.toolsLabel}</p>
-              <div className="resume-tools-list">
-                {site.about.resume.tools.map((item, index) => (
-                  <article key={`${item.label}-${index}`}>
-                    <h3>{item.label}</h3>
-                    <p>{item.description}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </div>
 
           <div className="resume-split resume-split--credits">
             <section className="resume-group">
@@ -736,99 +611,7 @@ function AboutPage({ site }: { site: SiteContent }) {
             </section>
           </div>
         </section>
-      </main>
-      <SiteFooter site={site} />
-    </div>
-  )
-}
-
-function ExperiencePage({ site }: { site: SiteContent }) {
-  return (
-    <div className="portfolio-site">
-      <SiteHeader activePath="/experience" site={site} />
-      <main className="page-main" id="main-content">
-        <section className="process experience-page" id="experience">
-          <header className="section-heading">
-            <div>
-              <p className="section-label">{site.experience.eyebrow}</p>
-              <h2>
-                <BlurText
-                  text={site.experience.title}
-                  animateBy="characters"
-                  delay={85}
-                  direction="top"
-                  wrap
-                />
-              </h2>
-            </div>
-            <p>{site.experience.description}</p>
-          </header>
-
-          <div className="experience-group">
-            <p className="section-label">{site.experience.workLabel}</p>
-            <div className="process-list">
-              {site.experience.work.map((item, index) => (
-                <article key={`${item.title}-${index}`}>
-                  <span>{item.period}</span>
-                  <h3>{item.title}{item.subtitle && <><br /><small>{item.subtitle}</small></>}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="experience-group">
-            <p className="section-label">{site.experience.educationLabel}</p>
-            <div className="process-list">
-              {site.experience.education.map((item, index) => (
-                <article key={`${item.title}-${index}`}>
-                  <span>{item.period}</span>
-                  <h3>{item.title}{item.subtitle && <><br /><small>{item.subtitle}</small></>}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-      <SiteFooter site={site} />
-    </div>
-  )
-}
-
-function ContactPage({ site }: { site: SiteContent }) {
-  return (
-    <div className="portfolio-site">
-      <SiteHeader activePath="/contact" site={site} />
-      <main className="page-main" id="main-content">
-        <section className="contact" id="contact">
-          <p className="section-label">{site.contact.eyebrow}</p>
-          <h2>
-            <BlurText
-              text={site.contact.title}
-              animateBy="characters"
-              delay={80}
-              direction="top"
-              wrap
-            />
-          </h2>
-          <p>{site.contact.description}</p>
-          <div className="contact-list">
-            <a href={`tel:${site.contact.phone}`}>
-              <span>{site.contact.phoneLabel}</span>
-              <strong>{site.contact.phoneDisplay}</strong>
-            </a>
-            <a href={`mailto:${site.contact.email}`}>
-              <span>{site.contact.emailLabel}</span>
-              <strong>{site.contact.email}</strong>
-            </a>
-            <div>
-              <span>{site.contact.locationLabel}</span>
-              <strong>{site.contact.location}</strong>
-            </div>
-          </div>
-          <a className="contact-home-link" href="/">{site.contact.homeLink}</a>
-        </section>
+        </div>
       </main>
       <SiteFooter site={site} />
     </div>
@@ -874,12 +657,11 @@ const contentSectionLabels: Record<string, string> = {
   seo: "浏览器标题与说明",
   identity: "网站身份信息",
   navigation: "导航栏",
-  transitions: "页面故障动态效果",
+  transitions: "首次访问加载提示",
   home: "首页",
   projects: "项目作品页",
   about: "关于我与专业技能",
-  experience: "经历页",
-  contact: "联系页",
+  experience: "关于我 · 经历",
   projectDetail: "项目详情页固定文字",
   footer: "页脚",
 }
@@ -896,17 +678,21 @@ const contentKeyLabels: Record<string, string> = {
   about: "关于我",
   projects: "项目作品",
   experience: "经历",
-  contact: "联系",
   titleLine1: "第一行标题",
   titleLine2: "第二行标题",
+  coverTitle: "首页封面标题",
+  coverEntry: "首页封面入口文字",
   cta: "按钮文字",
-  accessibilityLabel: "无障碍说明",
+  browseLabel: "首屏栏目入口文字",
+  depthHint: "叠景观看入口文字",
+  directoryTitle: "导览标题",
+  directoryKicker: "导览英文小标",
   index: "档案编号",
   baseImageAlt: "首页生成前图片说明",
   revealImageAlt: "首页生成后图片说明",
-  imagePosition: "桌面端图片焦点",
-  mobileImagePosition: "移动端图片焦点",
-  revealHint: "影像揭示交互提示",
+  imagePosition: "旧版枯木桌面端图片焦点",
+  mobileImagePosition: "旧版枯木移动端图片焦点",
+  revealHint: "旧版影像揭示提示（存档）",
   eyebrow: "页面小标题",
   descriptionPrefix: "项目数量前文字",
   descriptionSuffix: "项目数量后文字",
@@ -1114,7 +900,9 @@ function AdminPage({
   const [editing, setEditing] = useState<PortfolioProject | null>(null)
   const [isServer, setIsServer] = useState(false)
   const siteFields = flattenSiteText(site).filter(
-    (field) => field.path !== "home.baseImage" && field.path !== "home.revealImage",
+    (field) => field.path !== "navigation.experience" && field.path !== "home.sceneEdition" &&
+      field.path !== "transitions.accessibilityLabel" &&
+      !homeMediaFields.some((slot) => field.path === `home.${slot}`),
   )
 
   useEffect(() => {
@@ -1182,10 +970,12 @@ function AdminPage({
   const submitSiteText = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setBusy(true)
-    setMessage("正在保存全站文字……")
     try {
+      const values = new FormData(event.currentTarget)
+      const sceneChange = values.has("home.sceneEdition")
+      setMessage(sceneChange ? "正在切换首页插画……" : "正在保存全站文字……")
       const nextSite = JSON.parse(JSON.stringify(site)) as SiteContent
-      new FormData(event.currentTarget).forEach((value, path) => {
+      values.forEach((value, path) => {
         if (typeof value === "string") setSiteTextValue(nextSite, path, value.trim())
       })
       const response = await fetch("/api/site", {
@@ -1203,7 +993,7 @@ function AdminPage({
       }
       if (!response.ok) throw new Error(result.error || "保存网页文字失败")
       await onReloadSite()
-      setMessage("全站文字已保存，前台已同步更新")
+      setMessage(sceneChange ? "首页插画版本已切换" : "全站文字已保存，前台已同步更新")
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "保存网页文字失败")
     } finally {
@@ -1218,26 +1008,15 @@ function AdminPage({
     try {
       const form = event.currentTarget
       const formData = new FormData(form)
-      const hasBaseImage = (formData.get("baseImage") as File | null)?.size
-      const hasRevealImage = (formData.get("revealImage") as File | null)?.size
-      if (!hasBaseImage && !hasRevealImage) throw new Error("请至少选择一张首页图片")
+      const plates = homeMediaFields.filter((key) => (formData.get(key) as File | null)?.size)
+      if (plates.length === 0) throw new Error("请至少选择一张首页图片")
       let response: Response
       try {
-        const baseFile = formData.get("baseImage") as File | null
-        const revealFile = formData.get("revealImage") as File | null
-        const body: { baseImage?: string; revealImage?: string } = {}
-        if (baseFile?.size) {
-          body.baseImage = await uploadAdminFile(baseFile, token, {
-            scope: "site",
-            group: "home-base",
-            slugHint: "home",
-          })
-        }
-        if (revealFile?.size) {
-          body.revealImage = await uploadAdminFile(revealFile, token, {
-            scope: "site",
-            group: "home-reveal",
-            slugHint: "home",
+        const body: Partial<Record<(typeof plates)[number], string>> = {}
+        for (const key of plates) {
+          const file = formData.get(key) as File | null
+          if (file?.size) body[key] = await uploadAdminFile(file, token, {
+            scope: "site", group: key === "baseImage" ? "home-base" : key === "revealImage" ? "home-reveal" : `home-${key}`, slugHint: "home",
           })
         }
         response = await fetch("/api/site/home-media", {
@@ -1264,7 +1043,7 @@ function AdminPage({
       if (!response.ok) throw new Error(result.error || "保存首页图片失败")
       form.reset()
       await onReloadSite()
-      setMessage("首页原始图片已更新，未进行压缩或转码")
+      setMessage(plates.every(key => key === "baseImage" || key === "revealImage") ? "旧版影像存档已更新，不影响当前首页" : "首页花谷已更新，未进行压缩或转码")
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "保存首页图片失败")
     } finally {
@@ -1299,7 +1078,7 @@ function AdminPage({
         <div className="admin-notice">
           <p className="section-label">Admin</p>
           <h1>请通过本地服务器访问后台</h1>
-          <p>双击“启动作品集网站.bat”，然后打开 http://127.0.0.1:3000/admin</p>
+          <p>双击“启动作品集网站.bat”，然后打开 http://127.0.0.1:3002/admin</p>
           <a href="/">返回作品集</a>
         </div>
       </div>
@@ -1312,7 +1091,7 @@ function AdminPage({
         <form className="admin-login" onSubmit={login}>
           <p className="section-label">Portfolio Admin</p>
           <h1>后台管理</h1>
-          <p>登录后可以修改全站文字、首页双层影像，并新增、编辑和删除全部作品项目及其图片、视频。</p>
+          <p>登录后可以修改全站文字，并新增、编辑和删除作品项目及其图片、视频。</p>
           <label>
             管理密码
             <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required autoFocus />
@@ -1353,30 +1132,93 @@ function AdminPage({
           <header>
             <span>01</span>
             <div>
-              <h2>首页影像与全站文字</h2>
-              <p>首页双层影像按上传原文件保存，不压缩、不转码；下方可管理导航、五个页面、项目详情固定文案和页脚文字。</p>
+              <h2>全站文字与首页花卉</h2>
+              <p>首页可在液态琉璃与花谷叠景之间切换。原有景片和文字不会被覆盖。</p>
             </div>
           </header>
-          <form className="admin-home-media-form" onSubmit={submitHomeMedia}>
-            <div className="admin-home-media-grid">
-              <label>
-                <span>生成前底图</span>
-                <img src={site.home.baseImage} alt={site.home.baseImageAlt} />
-                <input name="baseImage" type="file" accept="image/*" />
-                <small>可单独替换，文件将按原格式、原画质保存</small>
-              </label>
-              <label>
-                <span>生成后揭示图</span>
-                <img src={site.home.revealImage} alt={site.home.revealImageAlt} />
-                <input name="revealImage" type="file" accept="image/*" />
-                <small>请与底图保持相同构图和分辨率</small>
+          <form className="admin-home-media-form" onSubmit={submitSiteText}>
+            <div className="admin-fields admin-fields--two">
+              <label>首页插画版本
+                <select name="home.sceneEdition" key={site.home.sceneEdition} defaultValue={homeSceneEdition(site.home.sceneEdition)}>
+                  <option value="glass">新版 · 液态琉璃</option>
+                  <option value="terraces">上一版 · 八层花谷</option>
+                  <option value="relief">旧版 · 同图五层叠景</option>
+                  <option value="continuity">两层 · 连景花谷</option>
+                  <option value="layered">旧版 · 七层花谷</option>
+                </select>
               </label>
             </div>
             <div className="admin-submit">
-              <button className="admin-primary" type="submit" disabled={busy}>{busy ? "上传中……" : "替换首页图片"}</button>
-              <p className="admin-message">未选择的图片会保留原样。</p>
+              <button className="admin-primary" type="submit" disabled={busy}>应用首页版本</button>
             </div>
           </form>
+          <form className="admin-home-media-form" onSubmit={submitHomeMedia}>
+            <div className="admin-home-media-grid">
+              {terracePlates.map(({ field, label, kind }, index) => (
+                <label key={field}>
+                  <span>0{index + 1} / {label}</span>
+                  <img src={site.home[field]} alt={`当前${label}`} loading="lazy" />
+                  <input name={field} type="file" accept="image/*" />
+                  <small>{kind === "backdrop" ? "日照、山势与水道来自同一张横幅。保留山脊和河道的位置以免错层。" :
+                    kind === "flock" ? "使用背景透明的横向鸟群图，留出鸟之间的空隙。" :
+                    kind === "meadow" ? "使用透明 16:9 横图，人物与脚下草坡画在同一张图。宽屏与窄屏的人物构图分别设置。" :
+                    kind === "canopy" ? "透明宽幅横图，花枝从上边缘垂下来，标题所在的中央留空。" :
+                    kind === "sill" ? "透明宽幅横图，花叶贴下边缘生长，中央上方留空给河谷和人物。" :
+                    kind === "observer" ? "默认人物已画入草坡。只有上传独立剪影时才继续使用旧版叠放方式。" :
+                    "使用同构图的透明横图，不带天空和中远景。"}</small>
+                </label>
+              ))}
+            </div>
+            <div className="admin-submit">
+              <button className="admin-primary" type="submit" disabled={busy}>{busy ? "上传中……" : "替换新版景片"}</button>
+              <p className="admin-message">液态琉璃封面使用花框上沿和下沿，以及下方七层花谷中的近景主花。未选择的图片会保留原样。</p>
+            </div>
+          </form>
+          <details className="admin-text-section">
+            <summary>旧版五层与两层连景（共用素材）</summary>
+            <form className="admin-home-media-form" onSubmit={submitHomeMedia}>
+              <div className="admin-home-media-grid">
+                {continuityPlates.map(({ field, label }) => (
+                  <label key={field}>
+                    <span>{label}</span>
+                    <img src={site.home[field]} alt={`当前${label}`} loading="lazy" />
+                    <input name={field} type="file" accept="image/*" />
+                  </label>
+                ))}
+              </div>
+              <button className="admin-primary" type="submit" disabled={busy}>替换旧版连景素材</button>
+            </form>
+          </details>
+          <details className="admin-text-section">
+            <summary>上一版七层花谷素材</summary>
+            <form className="admin-home-media-form" onSubmit={submitHomeMedia}>
+              <div className="admin-home-media-grid">
+                {botanicalPlates.map(({ field, label, kind }, index) => (
+                  <label key={field}>
+                    <span>0{index + 1} / {label}</span>
+                    <img src={site.home[field]} alt={`当前${label}`} loading="lazy" />
+                    <input name={field} type="file" accept="image/*" />
+                    <small>{kind === "banks" ? "推荐透明横图：主花在两侧，中间留白。竖图会完整放在一侧。" :
+                      kind === "vignette" ? "使用背景透明的独立花枝，保留枝叶之间的空隙。" :
+                      "推荐透明宽幅横图：植物在下，天空留透明，以便衔接后一层。"}</small>
+                  </label>
+                ))}
+              </div>
+              <button className="admin-primary" type="submit" disabled={busy}>替换七层花谷素材</button>
+            </form>
+          </details>
+          <details className="admin-text-section">
+            <summary>旧版枯木影像存档（不在首页显示）</summary>
+            <form className="admin-home-media-form" onSubmit={submitHomeMedia}>
+              <div className="admin-home-media-grid">
+                <label><span>生成前底图</span><img src={site.home.baseImage} alt={site.home.baseImageAlt} loading="lazy" />
+                  <input name="baseImage" type="file" accept="image/*" /></label>
+                <label><span>生成后揭示图</span><img src={site.home.revealImage} alt={site.home.revealImageAlt} loading="lazy" />
+                  <input name="revealImage" type="file" accept="image/*" /></label>
+              </div>
+              <button className="admin-primary" type="submit" disabled={busy}>替换存档图片</button>
+            </form>
+          </details>
           <form className="admin-form admin-site-text-form" onSubmit={submitSiteText}>
             {Object.entries(contentSectionLabels).map(([section, sectionLabel]) => {
               const fields = siteFields.filter((field) => field.path.startsWith(`${section}.`))
@@ -1684,7 +1526,7 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
     try {
       const response = await fetch("/api/site")
       const result = await response.json()
-      if (result.site?.navigation && result.site?.home) setSite(result.site as SiteContent)
+      if (result.site?.navigation && result.site?.home) setSite(withFloralHomeDefaults(result.site as SiteContent))
     } catch (error) {
       console.error("Unable to load site content:", error)
       setSite(defaultSiteContent)
@@ -1692,9 +1534,9 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
   }
 
   useEffect(() => {
-    void loadManagedProjects()
+    if (page !== "home") void loadManagedProjects()
     void loadSite()
-  }, [])
+  }, [page])
 
   useEffect(() => {
     document.title = section ? `${section.title}｜${site.seo.title}` : site.seo.title
@@ -1706,6 +1548,26 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
     }
     description.content = section?.description ?? site.seo.description
   }, [section, site.seo.description, site.seo.title])
+
+  if (page === "notfound") {
+    return (
+      <div className="portfolio-site">
+        <SiteHeader activePath="" site={site} />
+        <main className="page-main" id="main-content">
+          <section className="not-found-page" aria-labelledby="not-found-title">
+            <p className="not-found-index" aria-hidden="true">404</p>
+            <h1 id="not-found-title">页面不存在</h1>
+            <p className="not-found-note">你要找的页面可能已经移动，或者已经不在这个地址了。</p>
+            <div className="not-found-links">
+              <a href="/">返回首页 <Icon name="arrow" /></a>
+              <a href="/projects">看看作品 <Icon name="arrow" /></a>
+            </div>
+          </section>
+        </main>
+        <SiteFooter site={site} />
+      </div>
+    )
+  }
 
   if (page === "admin") {
     return (
@@ -1723,20 +1585,9 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
     const project = projects.find((item) => item.slug === slug)
     if (project) {
       return (
-        <>
-          <PageGlitchTransition
-            key={`project-detail-${project.slug}`}
-            pageKey="project-detail"
-            pageTitle={project.title}
-            accessibilityLabel={
-              site.transitions?.accessibilityLabel ||
-              defaultSiteContent.transitions.accessibilityLabel
-            }
-          />
-          <div className="page-glitch-live">
-            <ProjectPage project={project} projects={projects} site={site} />
-          </div>
-        </>
+        <div className="portfolio-page-frame">
+          <ProjectPage project={project} projects={projects} site={site} />
+        </div>
       )
     }
     return (
@@ -1751,35 +1602,18 @@ function App({ page = "home", slug }: { page?: PortfolioPage; slug?: string }) {
     if (loading) return <div className="route-loading">{site.projectDetail.loadingProjects}</div>
   }
 
-  const glitchKey: PageGlitchKey = page
   const publicPage =
-    isPortfolioSection(glitchKey) ? (
-      <PortfolioSectionPage sectionKey={glitchKey} site={site} />
-    ) : glitchKey === "projects" ? (
+    isPortfolioSection(page) ? (
+      <PortfolioSectionPage sectionKey={page} site={site} />
+    ) : page === "projects" ? (
       <ProjectsPage projects={projects} site={site} />
-    ) : glitchKey === "about" ? (
+    ) : page === "about" ? (
       <AboutPage site={site} />
-    ) : glitchKey === "experience" ? (
-      <ExperiencePage site={site} />
-    ) : glitchKey === "contact" ? (
-      <ContactPage site={site} />
     ) : (
-      <MainPage site={site} projects={projects} />
+      <MainPage site={site} />
     )
 
-  return (
-    <>
-      <PageGlitchTransition
-        key={glitchKey}
-        pageKey={glitchKey}
-        pageTitle={navigationLabel(glitchKey, site)}
-        accessibilityLabel={
-          site.transitions?.accessibilityLabel || defaultSiteContent.transitions.accessibilityLabel
-        }
-      />
-      <div className="page-glitch-live">{publicPage}</div>
-    </>
-  )
+  return <div className="portfolio-page-frame">{publicPage}</div>
 }
 
 export default App

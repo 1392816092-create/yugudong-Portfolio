@@ -1,0 +1,462 @@
+/* The cover page keeps the deployed site's dark palette. portfolio-edition.css
+   remaps the archive tokens for the light inner pages; scope them back here so
+   the migrated home looks exactly like the live build. */
+.portfolio-edition[data-page="home"] {
+  --archive-ink: #f7f8fb;
+  --archive-paper: #f7f8fb;
+  --archive-text: #10202e;
+  --archive-muted: #55636f;
+  --archive-faint: #7b8794;
+  --archive-line: #d7dee7;
+  --archive-line-soft: rgba(16, 32, 46, 0.12);
+  --ink: var(--archive-ink);
+  --paper: var(--archive-paper);
+}
+
+/* The cover is full-bleed: no edition nav padding, no paper band above it. */
+.portfolio-edition[data-page="home"] .portfolio-page-frame > .portfolio-site {
+  padding-top: 0;
+}
+
+/* ── The gate: the only way in, dead centre, revealed slowly ─────────────── */
+
+html:has(.portfolio-edition[data-page="home"]) .site-header { display: none; }
+
+.home-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(16px, 2.6vh, 26px);
+  pointer-events: none;
+}
+
+.home-gate__link {
+  display: grid;
+  place-items: center;
+  width: clamp(144px, 18vh, 184px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--archive-text);
+  text-decoration: none;
+  pointer-events: auto;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* A soft pool of shade keeps the ring legible over the lit branches. */
+.home-gate::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(58vmin, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: none;
+  pointer-events: none;
+}
+
+.home-gate__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(16, 32, 46, 0.5);
+  border-radius: 50%;
+  box-shadow: none;
+  transition: border-color 0.5s var(--ease-archive), box-shadow 0.5s var(--ease-archive), scale 0.6s var(--ease-archive);
+}
+
+.home-gate__ring::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid rgba(16, 32, 46, 0.14);
+  border-radius: 50%;
+}
+
+.home-gate__label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.home-gate__label strong {
+  font-size: clamp(0.68rem, 0.78vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.44em;
+  text-indent: 0.44em;
+}
+
+.home-gate__label em {
+  color: rgba(16, 32, 46, 0.66);
+  font-size: clamp(0.62rem, 0.7vw, 0.7rem);
+  font-style: normal;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+
+.home-gate__link:is(:hover, :focus-visible) { color: #0b1a26; }
+.home-gate__link:is(:hover, :focus-visible) .home-gate__ring {
+  border-color: rgba(16, 32, 46, 0.9);
+  scale: 1.05;
+}
+.home-gate__link:focus-visible { outline: 2px solid #10202e; outline-offset: 16px; }
+
+.home-gate__hint {
+  position: absolute;
+  bottom: clamp(18px, 4vh, 34px);
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  color: rgba(16, 32, 46, 0.45);
+  font-size: clamp(0.6rem, 0.72vw, 0.7rem);
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  opacity: 0;
+}
+
+@keyframes home-gate-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes home-gate-hint-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.home-reveal.is-reveal-ready .home-gate__link {
+  animation: home-gate-in 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s both;
+}
+
+.home-reveal.is-reveal-ready .home-gate__hint {
+  animation: home-gate-hint-in 1.2s ease-out 1.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-gate__link { opacity: 1; animation: none !important; }
+  .home-gate__hint { opacity: 1; animation: none !important; }
+}
+
+/* ── Type layout: one vertical axis through the gate ─────────────────────
+   index rail at the top, name above the gate, role and summary below it. */
+
+.portfolio-edition[data-page="home"] .home-reveal-index {
+  top: clamp(22px, 3.6vh, 42px);
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-title {
+  top: clamp(14%, 17vh, 21%);
+  right: 0;
+  left: 0;
+  width: min(92vw, 1040px);
+  margin-inline: auto;
+  transform: none;
+  text-align: center;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-title h1 {
+  font-size: clamp(46px, 5.6vw, 88px);
+  letter-spacing: -0.055em;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-eyebrow {
+  margin-bottom: 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.44em;
+  text-indent: 0.44em;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning {
+  top: clamp(62%, 65vh, 68%);
+  right: 0;
+  bottom: auto;
+  left: 0;
+  display: grid;
+  width: min(90vw, 640px);
+  margin-inline: auto;
+  justify-items: center;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning > span {
+  padding-top: 0;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning p {
+  max-width: 32ch;
+  margin-inline: auto;
+}
+/* The plate is a light print, so type needs no scrim behind it. */
+/* The plate ships with its backdrop removed, so the wood sits on paper. */
+.portfolio-edition[data-page="home"] .home-reveal-media {
+  opacity: 1;
+}
+.portfolio-edition[data-page="home"] .home-reveal { background: #f7f8fb; color: #10202e; }
+.portfolio-edition[data-page="home"] .home-reveal-title h1 { color: #10202e; text-shadow: none; }
+.portfolio-edition[data-page="home"] .home-reveal-eyebrow { color: rgba(16, 32, 46, 0.72); text-shadow: none; }
+.portfolio-edition[data-page="home"] .home-reveal-index { color: rgba(16, 32, 46, 0.55); }
+.portfolio-edition[data-page="home"] .home-reveal-positioning p { color: rgba(16, 32, 46, 0.86); text-shadow: none; }
+.portfolio-edition[data-page="home"] .home-reveal-positioning > span { color: #1b3ad4; text-shadow: none; }
+
+.portfolio-edition[data-page="home"] .home-reveal-title h1 {
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.55),
+    0 10px 42px rgba(0, 0, 0, 0.85);
+}
+/* The ambient data-flow canvas sits at z-index 20 across the viewport, which
+   dims any type below it. Lift the cover's type above that layer. */
+.portfolio-edition[data-page="home"] :is(.home-reveal-index, .home-reveal-title, .home-reveal-positioning) {
+  z-index: 30;
+}
+
+.portfolio-edition[data-page="home"] .home-gate {
+  z-index: 25;
+}
+/* Final light-theme pass: these must win over the earlier dark rules. */
+.portfolio-edition[data-page="home"] .home-reveal-title h1 {
+  color: #10202e;
+  text-shadow: none;
+}
+.portfolio-edition[data-page="home"] .home-reveal-eyebrow { color: rgba(16, 32, 46, 0.7); }
+.portfolio-edition[data-page="home"] .home-reveal-index { color: rgba(16, 32, 46, 0.5); }
+.portfolio-edition[data-page="home"] .home-gate__label strong { color: #10202e; }
+.portfolio-edition[data-page="home"] .home-gate__label em { color: rgba(16, 32, 46, 0.6); }
+.portfolio-edition[data-page="home"] .home-gate__hint { color: rgba(16, 32, 46, 0.42); }
+/* The gate sits on the dark trunk, so it reads light-on-dark here. */
+.portfolio-edition[data-page="home"] .home-gate__link { color: #f7f8fb; }
+.portfolio-edition[data-page="home"] .home-gate__ring { border-color: rgba(247, 248, 251, 0.72); }
+.portfolio-edition[data-page="home"] .home-gate__label strong { color: #f7f8fb; }
+.portfolio-edition[data-page="home"] .home-gate__label em { color: rgba(247, 248, 251, 0.68); }
+.portfolio-edition[data-page="home"] .home-gate__link:is(:hover, :focus-visible) { color: #fff; }
+.portfolio-edition[data-page="home"] .home-gate__link:is(:hover, :focus-visible) .home-gate__ring { border-color: #fff; }
+/* The ring crosses both dark and lit wood, so it gets a soft shadow for both. */
+.portfolio-edition[data-page="home"] .home-gate__ring {
+  box-shadow: 0 0 22px rgba(0, 0, 0, 0.35);
+}
+.portfolio-edition[data-page="home"] .home-gate__label {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Touch: bare wood by default, with a drifting spotlight revealing the bloom. */
+@media (hover: none), (pointer: coarse), (max-width: 720px) {
+  .portfolio-edition[data-page="home"] .home-reveal-layer {
+    opacity: 1;
+    -webkit-mask-image: radial-gradient(
+      circle 118px at var(--reveal-x) var(--reveal-y),
+      #fff 0 58%,
+      rgba(255, 255, 255, 0.86) 76%,
+      rgba(255, 255, 255, 0.4) 90%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      circle 118px at var(--reveal-x) var(--reveal-y),
+      #fff 0 58%,
+      rgba(255, 255, 255, 0.86) 76%,
+      rgba(255, 255, 255, 0.4) 90%,
+      transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+/* Type needs more presence on the light plate: bigger name, white halo so the
+   dark ink still reads where it crosses the trunk. */
+.portfolio-edition[data-page="home"] .home-reveal-title h1 {
+  color: #091622;
+  font-size: clamp(40px, 4.4vw, 64px);
+  letter-spacing: -0.03em;
+  text-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.95),
+    0 0 12px rgba(255, 255, 255, 0.9),
+    0 0 26px rgba(255, 255, 255, 0.55);
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-eyebrow {
+  color: rgba(9, 22, 34, 0.9);
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-index {
+  color: rgba(9, 22, 34, 0.72);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning > span {
+  font-size: 9px;
+  color: #1b3ad4;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning p {
+  color: rgba(9, 22, 34, 0.92);
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.75;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.85);
+}
+
+.portfolio-edition[data-page="home"] .home-gate__label strong {
+  font-size: 13px;
+  letter-spacing: 0.42em;
+}
+
+.portfolio-edition[data-page="home"] .home-gate__label em {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+}
+
+.portfolio-edition[data-page="home"] .home-gate__hint {
+  font-size: 11px;
+  color: rgba(9, 22, 34, 0.55);
+}
+
+/* ══ Cover typography, editorial pass ══════════════════════════════════
+   One hairline, one name, one quiet line. Everything else recedes. */
+
+.portfolio-edition[data-page="home"] .home-reveal-title {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.home-reveal-rule {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: rgba(9, 22, 34, 0.38);
+  transform-origin: center;
+  animation: home-rule-in 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.9s both;
+}
+
+@keyframes home-rule-in {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-eyebrow {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.62em;
+  text-indent: 0.62em;
+  color: rgba(9, 22, 34, 0.78);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-title h1 {
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: letter-spacing 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-title:hover h1 {
+  letter-spacing: 0.05em;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-index {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  color: rgba(9, 22, 34, 0.5);
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning {
+  display: grid;
+  grid-auto-flow: row;
+  justify-items: center;
+  align-content: start;
+  width: min(92vw, 720px);
+  gap: 12px;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning > span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: #1732b8;
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning p {
+  max-width: 34ch;
+  text-align: center;
+  font-size: clamp(13px, 0.95vw, 14.5px);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: rgba(9, 22, 34, 0.78);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+}
+
+.portfolio-edition[data-page="home"] .home-reveal-positioning p::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin: 0 auto 12px;
+  background: rgba(9, 22, 34, 0.28);
+}
+
+/* gate: thinner ring, wider tracking, arrow that slides in on hover */
+.portfolio-edition[data-page="home"] .home-gate__ring {
+  border-width: 1px;
+  border-color: rgba(250, 250, 248, 0.82);
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 400ms ease;
+}
+
+.portfolio-edition[data-page="home"] .home-gate__link {
+  transition: color 400ms ease;
+}
+
+.portfolio-edition[data-page="home"] .home-gate__label strong {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.56em;
+  text-indent: 0.56em;
+}
+
+.portfolio-edition[data-page="home"] .home-gate__label em {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: rgba(250, 250, 248, 0.8);
+}
+
+.portfolio-edition[data-page="home"] .home-gate__link:is(:hover, :focus-visible) .home-gate__ring {
+  transform: scale(1.08);
+  border-color: #fff;
+}
+
+.portfolio-edition[data-page="home"] .home-gate__hint {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(9, 22, 34, 0.42);
+}
+
+@media (max-width: 720px) {
+  .portfolio-edition[data-page="home"] .home-reveal-positioning {
+    grid-auto-flow: row;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .portfolio-edition[data-page="home"] .home-reveal-positioning p::before {
+    display: none;
+  }
+
+  .portfolio-edition[data-page="home"] .home-reveal-title h1 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+}

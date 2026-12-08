@@ -1,0 +1,203 @@
+/* One painted stage, with overlapping tonally distinct planes. */
+.bloom-terraces {
+  position: absolute; inset: 0;
+  container-type: size;
+  --terrace-y-scale: 1;
+  --terrace-feather: min(clamp(40px, 6svh, 60px), calc(var(--terrace-handoff-rise, 0px) * .44));
+}
+.bloom-terrace-mattes { position: absolute; width: 0; height: 0; }
+.bloom-terrace-registration {
+  --terrace-camera-x: 55%; --terrace-camera-y: 55%;
+  position: absolute; left: var(--terrace-camera-x); top: var(--terrace-camera-y);
+  width: 100%; height: 100%;
+  transform: translate(calc(-1 * var(--terrace-camera-x)), calc(-1 * var(--terrace-camera-y))) scale(1.018);
+}
+@supports (width: 1cqh) {
+  .bloom-terrace-registration {
+    width: max(100%, calc(100cqh * 1672 / 941)); height: auto; aspect-ratio: 1672 / 941;
+  }
+}
+.bloom-terrace-plane, .bloom-terrace-matte, .bloom-terrace-close { position: absolute; inset: 0; }
+.bloom-terrace-plane {
+  --terrace-pointer-depth: max(.075, calc(.62 - .64 * var(--terrace-rate)));
+  transform: translate3d(
+    calc(var(--bloom-point-x, 0px) * var(--terrace-pointer-depth)),
+    calc(var(--bloom-travel, 0px) * var(--terrace-rate) + var(--bloom-point-y, 0px) * var(--terrace-pointer-depth)),
+    0
+  );
+}
+.bloom-terrace-meadow { --terrace-rate: .095; --terrace-rise: 37px; }
+.bloom-terrace-matte { transform: translate3d(0, calc(-1 * var(--terrace-rise) * var(--terrace-y-scale)), 0); }
+.bloom-terrace-plane:not([data-bloom-plane="paper-sky"]) .bloom-terrace-matte {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 88px), transparent 100%);
+}
+.bloom-terrace-matte > picture { display: block; width: 100%; height: 100%; }
+.bloom-terrace-matte > img, .bloom-terrace-matte > picture > img, .bloom-terrace-close > img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+}
+.bloom-terrace-handoff {
+  position: absolute; inset: auto -2% 0; height: 48%;
+  transform: translate3d(0, calc(100% - var(--terrace-handoff-rise, 0px) - var(--terrace-feather)), 0);
+  opacity: var(--terrace-handoff-tone, 0);
+  filter: blur(7px);
+}
+.bloom-terrace-handoff::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgb(22 36 81 / .18) 1%, var(--bloom-ink-bed) 30%);
+  clip-path: polygon(0 4%, 7% 6%, 14% 16%, 21% 22%, 31% 20%, 40% 24%, 49% 29%,
+    56% 27%, 65% 17%, 74% 21%, 83% 14%, 91% 8%, 100% 4%, 100% 100%, 0 100%);
+}
+.bloom-terrace-close {
+  transform-origin: center bottom;
+  transform: translate3d(
+    calc(var(--bloom-point-x, 0px) * var(--terrace-pointer-depth)),
+    calc(var(--bloom-point-y, 0px) * var(--terrace-pointer-depth) - var(--terrace-close-lift, 0px)),
+    0
+  ) scale(var(--terrace-close-zoom, 1));
+}
+.bloom-terrace-close > img { position: absolute; inset: 0; object-position: 55% center; }
+.bloom-terrace-close[data-bloom-plane="specimen-flowers"] {
+  --terrace-close-zoom: var(--terrace-flower-zoom, 1);
+  --terrace-pointer-depth: .69;
+}
+.bloom-terrace-close[data-bloom-plane="ink-leaves"] {
+  --terrace-close-zoom: var(--terrace-ink-zoom, 1);
+  --terrace-close-lift: var(--terrace-handoff-rise, 0px);
+  --terrace-pointer-depth: .82;
+}
+.bloom-terraces [data-unavailable] > img,
+.bloom-terraces [data-unavailable] > .bloom-terrace-matte > img,
+.bloom-terraces [data-unavailable] > .bloom-terrace-matte > picture > img { visibility: hidden; }
+
+.bloom-terrace-rim {
+  position: absolute; left: 50%;
+  width: max(calc(100% + 80px), 570px);
+  transform: translate3d(
+    calc(-50% + var(--bloom-point-x, 0px) * var(--terrace-rim-depth)),
+    calc(var(--bloom-travel, 0px) * var(--terrace-rim-scroll) + var(--bloom-point-y, 0px) * var(--terrace-rim-depth) - var(--terrace-rim-lift, 0px)),
+    0
+  );
+}
+.bloom-terrace-rim > img { display: block; width: 100%; height: auto; max-width: none; }
+.bloom-terrace-rim--canopy {
+  --terrace-rim-depth: .94; --terrace-rim-scroll: -.045;
+  top: calc(-1 * clamp(16px, 4.4vw, 66px));
+}
+.bloom-terrace-rim--sill {
+  --terrace-rim-depth: 1.04; --terrace-rim-scroll: .06;
+  --terrace-rim-lift: var(--terrace-handoff-rise, 0px);
+  bottom: calc(-1 * clamp(8px, 1.12vw, 20px));
+}
+/* The moving plates lose their lower image edges into the ink bed. */
+.bloom-terrace-close[data-bloom-plane="ink-leaves"] > img,
+.bloom-terrace-rim--sill > img {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--terrace-feather)), transparent 100%);
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-continuity-ink {
+  height: clamp(44px, 8%, 74px);
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-edition {
+  padding: 5px 8px;
+  color: #fff;
+  background: rgb(17 32 65 / .87);
+  border: 1px solid rgb(198 216 244 / .38);
+  border-radius: 2px;
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-layout {
+  align-content: center;
+  padding-block: clamp(76px, 10svh, 108px) clamp(96px, 14svh, 138px);
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-copy {
+  transform: none;
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-copy :is(h1, .bloom-byline, .bloom-intro) {
+  color: #fff;
+  text-shadow: 0 2px 10px rgb(6 17 39 / .72);
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-end--centered {
+  position: static;
+  width: auto;
+  margin: 12px 0 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-copy :is(.bloom-primary, .bloom-depth-entry, .bloom-browse) {
+  color: #fff;
+}
+.bloom-hero[data-bloom-edition="terraces"] .bloom-primary:focus-visible {
+  outline-color: #fff;
+}
+
+/* The flock follows the sky. The independent observer is only for old custom art. */
+.bloom-terrace-flock {
+  position: absolute; left: 68.9%; top: 29%;
+  width: clamp(105px, 12.4vw, 188px);
+  transform: translate(-50%, -50%);
+}
+.bloom-terrace-flock > img {
+  display: block; width: 100%; height: auto; opacity: .56;
+}
+.bloom-terrace-observer {
+  position: absolute; right: clamp(70px, 11.2%, 198px); bottom: clamp(49px, 7.5%, 83px);
+  width: clamp(97px, 11.4vw, 175px); height: clamp(123px, 21cqh, 192px);
+}
+.bloom-terrace-observer > img {
+  display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
+}
+.bloom-terrace-close[data-bloom-plane="ink-leaves"] > img { z-index: 1; }
+
+.bloom-depth-entry {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 46px; padding: 0 13px 0 11px; border: 1px solid #829ac36b; border-radius: 2px;
+  background: var(--bloom-ink-bed); color: var(--bloom-on-bed);
+  font: 600 14px/1.2 var(--font); cursor: pointer; touch-action: manipulation;
+  transition: background-color .2s, border-color .2s;
+}
+.bloom-depth-entry > svg { color: #d8f28c; flex: none; }
+.bloom-depth-entry:hover { background: #233a71; border-color: #bdcced; }
+.portfolio-edition .bloom-depth-entry:focus-visible { outline: 2px solid var(--bloom-on-bed); outline-offset: 3px; }
+
+@keyframes terrace-assemble {
+  from { transform: none; }
+  to { transform: translate3d(0, calc(-1 * var(--terrace-rise) * var(--terrace-y-scale)), 0); }
+}
+@keyframes terrace-flight {
+  0%, 100% { transform: translate(4%, 3%); opacity: .50; }
+  33% { opacity: .72; }
+  70% { transform: translate(-14%, -8%); opacity: .42; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.visual-sync-complete [data-home-visual-ready="true"] .bloom-terrace-matte {
+    animation: terrace-assemble 620ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  html.visual-sync-complete [data-home-visual-ready="true"] .bloom-terrace-flock > img {
+    animation: terrace-flight 19s ease-in-out infinite;
+  }
+}
+@media (max-width: 719px) {
+  .bloom-terraces { --terrace-y-scale: .70; }
+  .bloom-terrace-registration { --terrace-camera-x: 49%; --terrace-camera-y: 52%; }
+  .bloom-terrace-rim { width: max(calc(100% + 42px), 455px); }
+  .bloom-terrace-rim--canopy { top: -13px; }
+  .bloom-terrace-rim--sill { bottom: 6px; }
+  .bloom-terrace-close > img {
+    inset: auto auto 0 50%; width: min(108%, 690px); height: auto; max-width: none;
+    transform: translateX(-50%); object-fit: contain;
+  }
+  .bloom-terrace-close[data-bloom-plane="ink-leaves"] > img { width: min(140%, 880px); }
+  .bloom-terrace-flock {
+    left: 61%; left: calc(var(--terrace-camera-x) + 34cqw);
+    top: 17.3%; width: clamp(74px, 24vw, 115px);
+  }
+  .bloom-terrace-observer {
+    right: 7%; bottom: clamp(45px, 10.4%, 71px);
+    width: clamp(74px, 26vw, 112px); height: clamp(97px, 19.5cqh, 142px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloom-terrace-handoff { display: none; }
+  .bloom-terrace-plane, .bloom-terrace-close[data-bloom-plane] { transform: none; }
+  .bloom-terrace-rim { transform: translateX(-50%); }
+  .bloom-depth-entry { transition: none; }
+}

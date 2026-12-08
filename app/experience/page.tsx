@@ -1,5 +1,5 @@
-import PortfolioShell from "../../components/portfolio-shell"
+import { redirect } from "next/navigation"
 
 export default function ExperiencePage() {
-  return <PortfolioShell page="experience" />
+  redirect("/about#experience")
 }

@@ -18,3 +18,7 @@ portfolio-*-preview.png
 
 .vercel
 .env*
+_media-originals/
+
+# Media is served from Cloudflare R2 in production
+/public/media/

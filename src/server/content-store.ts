@@ -1,6 +1,7 @@
 import type { PortfolioProject } from "@/data"
 import type { SiteContent } from "@/site-content"
 import { readCloudJson, writeCloudJson } from "@/server/cloud-storage"
+import { mediaUrlDeep } from "@/media-base"
 import projectsFallback from "../../content/projects.json"
 import siteFallback from "../../content/site.json"
 
@@ -9,7 +10,7 @@ const siteKey = "portfolio/content/site.json"
 
 export async function readProjects() {
   const value = await readCloudJson<PortfolioProject[]>(projectsKey, projectsFallback as PortfolioProject[])
-  return Array.isArray(value) ? value : []
+  return Array.isArray(value) ? mediaUrlDeep(value) : []
 }
 
 export async function writeProjects(projects: PortfolioProject[]) {
@@ -17,7 +18,7 @@ export async function writeProjects(projects: PortfolioProject[]) {
 }
 
 export async function readSite() {
-  return readCloudJson<SiteContent>(siteKey, siteFallback as SiteContent)
+  return mediaUrlDeep(await readCloudJson<SiteContent>(siteKey, siteFallback as SiteContent))
 }
 
 export async function writeSite(site: SiteContent) {

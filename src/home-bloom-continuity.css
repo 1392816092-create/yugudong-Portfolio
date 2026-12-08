@@ -1,0 +1,86 @@
+/* The valley, light and river share one painted plate. Only very close foliage moves independently. */
+.bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) {
+  min-height: max(631px, calc(100svh - var(--edition-nav-height) - 28px));
+  background: #f6f7f9;
+}
+.bloom-continuity-plane { position: absolute; inset: 0; }
+.bloom-continuity-plane img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;
+}
+.bloom-continuity-plane[data-unavailable] img { visibility: hidden; }
+.bloom-continuity-setting {
+  transform: translate3d(0, calc(var(--bloom-travel, 0px) * .30), 0);
+}
+.bloom-continuity-setting img { object-position: 56% 54%; }
+.bloom-continuity-close {
+  transform: translate3d(0, calc(var(--bloom-travel, 0px) * -.065), 0);
+  transform-origin: center bottom;
+}
+.bloom-continuity-close img { object-position: 56% 54%; }
+.bloom-continuity-ink {
+  position: absolute; inset: auto 0 0;
+  height: clamp(80px, 14%, 128px);
+  background: linear-gradient(to bottom, transparent, #162451aa 61%, var(--bloom-ink-bed) 90%);
+}
+.bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-layout {
+  padding-block: clamp(74px, 10.3svh, 120px) clamp(238px, 37svh, 405px);
+}
+.bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-copy {
+  transform: translate3d(0, min(36px, calc(var(--bloom-travel, 0px) * .111)), 0);
+}
+.bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-copy :is(h1, .bloom-byline, .bloom-intro) {
+  opacity: var(--bloom-continuity-tone, 1);
+}
+.bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-end { bottom: 8px; }
+
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) { --index-overlap: clamp(60px, 7.2vw, 110px); }
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"])::before {
+  position: absolute; z-index: 1; top: -3px; inset-inline: 0; height: 6px;
+  content: ""; pointer-events: none; background: var(--bloom-ink-bed);
+}
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]):focus-visible { outline: none; }
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]):focus-visible .folio-kicker::before { width: 44px; }
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .folio-heading {
+  padding-block: clamp(23px, 3.25vw, 47px) clamp(14px, 1.75vw, 27px);
+}
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .folio-heading h2 {
+  font-size: clamp(32px, 3.9vw, 57px);
+}
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .folio-emulsion {
+  mask-image: linear-gradient(to bottom, transparent, #000 25%);
+}
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .folio-emulsion img {
+  top: auto; bottom: -12%; right: -1%; opacity: .17; transform: none;
+  mask-image: linear-gradient(92deg, transparent, #000 43%, #000 92%);
+}
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .folio-index { padding-top: clamp(15px, 1.5vw, 23px); }
+.folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .folio-chapter::after {
+  clip-path: polygon(0 0, 100% 0, 100% 83%, 0 100%);
+}
+
+@media (max-width: 719px) {
+  .bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) { min-height: max(552px, calc(100svh - var(--edition-nav-height) - 20px)); }
+  .bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-layout {
+    padding-block: clamp(55px, 8.5svh, 72px) clamp(220px, 37svh, 330px);
+  }
+  .bloom-continuity-setting img { object-position: 61% 52%; }
+  .bloom-continuity-close img {
+    inset: auto auto 0 50%; width: min(154%, 770px); max-width: none;
+    height: auto; object-fit: contain; transform: translateX(-50%);
+  }
+  .folio-directory:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .folio-emulsion img {
+    width: 85%; right: -13%; bottom: -35%; opacity: .15;
+  }
+}
+@media (max-width: 719px) and (max-height: 740px) {
+  .bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-layout { padding-block: 54px 245px; }
+  .bloom-continuity-setting img { object-position: 51% 52%; }
+}
+@media (min-width: 720px) and (max-height: 630px) {
+  .bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) { min-height: 490px; }
+  .bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-layout { padding-block: 62px 194px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bloom-continuity-plane, .bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-copy { transform: none; }
+  .bloom-hero:is([data-bloom-edition="continuity"], [data-bloom-edition="relief"], [data-bloom-edition="terraces"]) .bloom-copy :is(h1, .bloom-byline, .bloom-intro) { opacity: 1; }
+}

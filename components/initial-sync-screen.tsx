@@ -44,6 +44,7 @@ export function InitialSyncScreen({ page }: { page: PortfolioPage }) {
     if (!enabled) return
 
     const root = document.documentElement
+    // The intro belongs to the first entry only; later loads go straight in.
     try {
       if (sessionStorage.getItem(visualSyncStorageKey) === "1") {
         setVisible(false)
@@ -78,9 +79,9 @@ export function InitialSyncScreen({ page }: { page: PortfolioPage }) {
         }
 
         const check = () => {
-          const revealReady = document.querySelector(".home-reveal.is-reveal-ready")
+          const homeReady = document.querySelector('[data-home-visual-ready="true"]')
           const reachedLimit = performance.now() - startedAt >= 4800
-          if (revealReady || reachedLimit) {
+          if (homeReady || reachedLimit) {
             resolve()
             return
           }
@@ -99,7 +100,8 @@ export function InitialSyncScreen({ page }: { page: PortfolioPage }) {
       await Promise.all([fontsReady, waitForPageVisuals()])
       if (cancelled) return
 
-      const minimumDuration = reducedMotion ? 420 : 840
+      // The portrait sequence is 2.4s of motion; always let it finish.
+      const minimumDuration = reducedMotion ? 420 : 2400
       const remaining = Math.max(0, minimumDuration - (performance.now() - startedAt))
       leaveTimer = window.setTimeout(() => {
         setPhase("leaving")
@@ -138,31 +140,38 @@ export function InitialSyncScreen({ page }: { page: PortfolioPage }) {
 
   return (
     <div
-      className={`visual-sync-screen${phase === "leaving" ? " is-leaving" : ""}`}
+      className={`visual-sync-screen sync-portrait${phase === "leaving" ? " is-leaving" : ""}`}
       role="status"
       aria-live="polite"
       aria-busy={phase === "loading"}
     >
-      <header className="visual-sync-header" aria-hidden="true">
-        <span>{site.identity.englishName}</span>
-        <span>{site.identity.portfolioLabel} / {site.identity.year}</span>
-      </header>
+      <span className="sync-portrait__rail sync-portrait__rail--left" aria-hidden="true">{site.identity.role}</span>
+      <span className="sync-portrait__rail sync-portrait__rail--right" aria-hidden="true">{site.identity.portfolioLabel} — {site.identity.year}</span>
 
-      <div className="visual-sync-center">
-        <p className="visual-sync-index" aria-hidden="true">VISUAL SYSTEM / SYNC 01</p>
-        <p className="visual-sync-copy">
-          <span>{site.transitions.loadingLabel}：</span>
-          <strong>{site.transitions.loadingMessage}</strong>
-        </p>
-        <div className="visual-sync-progress" aria-hidden="true">
-          <span />
+      <div className="sync-portrait__stage">
+        <p className="sync-portrait__ghost" aria-hidden="true">AIGC DIRECTOR</p>
+        <span className="sync-portrait__horizon" aria-hidden="true" />
+        <div className="sync-portrait__figure-wrap">
+          <img className="sync-portrait__figure" src="/home-reference/media/creator-portrait-cutout.webp" alt="" />
+          <img className="sync-portrait__outline" src="/home-reference/media/creator-portrait-outline.webp" alt="" aria-hidden="true" />
+          <span className="sync-portrait__shadow" aria-hidden="true" />
+          <span className="sync-portrait__dim sync-portrait__dim--left" aria-hidden="true"><b>1750</b></span>
+          <span className="sync-portrait__dim sync-portrait__dim--top" aria-hidden="true"><b>620</b></span>
+          <span className="sync-portrait__mark sync-portrait__mark--a" aria-hidden="true">+</span>
+          <span className="sync-portrait__mark sync-portrait__mark--b" aria-hidden="true">+</span>
+          <span className="sync-portrait__tag" aria-hidden="true">01 / SUBJECT</span>
+        </div>
+        <div className="sync-portrait__meta">
+          <h1 className="sync-portrait__title">余国栋个人作品集网站</h1>
+          <span className="sync-portrait__label">{site.identity.englishName}</span>
+          <span className="sync-portrait__rule" aria-hidden="true" />
+          <p className="sync-portrait__copy">
+            <span>{site.transitions.loadingLabel}：</span>
+            <strong>{site.transitions.loadingMessage}</strong>
+          </p>
+          <span className="sync-portrait__progress" aria-hidden="true"><i /></span>
         </div>
       </div>
-
-      <footer className="visual-sync-footer" aria-hidden="true">
-        <span>{site.identity.role}</span>
-        <span>STATUS / CONNECTING</span>
-      </footer>
     </div>
   )
 }

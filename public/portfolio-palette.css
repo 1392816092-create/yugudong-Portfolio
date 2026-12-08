@@ -1,0 +1,13 @@
+:root {
+  --portfolio-white: #fff;
+  --portfolio-mist: #f7f8f7;
+  --portfolio-ink: #282b2a;
+  --portfolio-muted: #535b58;
+  --portfolio-rule: #e0e2de;
+  --portfolio-grid-line: #282b2a0a;
+  --portfolio-cobalt: #012bc4;
+  --portfolio-cobalt-hover: #00239b;
+  --portfolio-ice: #edf3ff;
+  --portfolio-sky: #afd4f9;
+  --portfolio-lime: #b2e209;
+}

@@ -1,5 +1,316 @@
 [
   {
+    "slug": "humble-daughter",
+    "title": "寒门嫡女 · 携空间护母妹谋生计",
+    "category": "古装 · 种田",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/humble-daughter/cover.jpg",
+    "trailer": "/media/%E5%AF%92%E9%97%A8%E5%AB%A1%E5%A5%B3-%E6%90%BA%E7%A9%BA%E9%97%B4%E6%8A%A4%E6%AF%8D%E5%A6%B9%E8%B0%8B%E7%94%9F%E8%AE%A1/trailer.mp4",
+    "synopsis": "狼群夜袭、旧宅将塌，苏青禾带着母亲和姐妹在绝境中杀出一条生路。她凭胆识与神秘空间护住家人，制香皂、建新宅、开作坊，把贫寒日子过得红火;面对恶亲欺压、山匪截杀，她与姐妹并肩反击，还助小姨挣脱暴虐婚姻，夺回女儿与自由。为赴青州解友人之困，苏家姐妹闯过断云岭，在豪门暗斗中开起“青禾茶姬”，以生意和智谋撕开沈家体面下的裂缝。回乡途中，苏青禾再度拔刀救人--山谷里重逢的故人，竟牵出怎的秘密与风暴?",
+    "stills": [
+      {
+        "src": "/assets/projects/humble-daughter/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/humble-daughter/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/humble-daughter/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/humble-daughter/characters/01.jpg",
+        "label": "苏青禾"
+      },
+      {
+        "src": "/assets/projects/humble-daughter/characters/02.jpg",
+        "label": "柳翠萍"
+      },
+      {
+        "src": "/assets/projects/humble-daughter/characters/03.jpg",
+        "label": "李氏"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/humble-daughter/scenes/01.jpg",
+        "label": "苏家二房院子"
+      },
+      {
+        "src": "/assets/projects/humble-daughter/scenes/02.jpg",
+        "label": "苏家村·村中农户菜地"
+      },
+      {
+        "src": "/assets/projects/humble-daughter/scenes/03.jpg",
+        "label": "深山·村后小路"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-12-08T08:15:08.435Z",
+    "watchUrl": "https://novelquickapp.com/s/UcVfIEGcitg/"
+  },
+  {
+    "slug": "humble-daughter-s2",
+    "title": "寒门嫡女 · 携空间护母妹谋生计 第二季",
+    "category": "古装 · 种田",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/humble-daughter-s2/cover.jpg",
+    "trailer": "/media/%E5%AF%92%E9%97%A8%E5%AB%A1%E5%A5%B3-%E6%90%BA%E7%A9%BA%E9%97%B4%E6%8A%A4%E6%AF%8D%E5%A6%B9%E8%B0%8B%E7%94%9F%E8%AE%A1%E7%AC%AC%E4%BA%8C%E5%AD%A3/trailer.mp4",
+    "synopsis": "狼群夜袭、旧宅将塌，苏青禾带着母亲和姐妹在绝境中杀出一条生路。她凭胆识与神秘空间护住家人，制香皂、建新宅、开作坊，把贫寒日子过得红火;面对恶亲欺压、山匪截杀，她与姐妹并肩反击，还助小姨挣脱暴虐婚姻，夺回女儿与自由。为赴青州解友人之困，苏家姐妹闯过断云岭，在豪门暗斗中开起“青禾茶姬”，以生意和智谋撕开沈家体面下的裂缝。回乡途中，苏青禾再度拔刀救人--山谷里重逢的故人，竟牵出怎的秘密与风暴?",
+    "stills": [
+      {
+        "src": "/assets/projects/humble-daughter-s2/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/humble-daughter-s2/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/humble-daughter-s2/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/humble-daughter-s2/characters/01.jpg",
+        "label": "苏青禾"
+      },
+      {
+        "src": "/assets/projects/humble-daughter-s2/characters/02.jpg",
+        "label": "沈昔又"
+      },
+      {
+        "src": "/assets/projects/humble-daughter-s2/characters/03.jpg",
+        "label": "李氏"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/humble-daughter-s2/scenes/01.jpg",
+        "label": "苏家二房院子"
+      },
+      {
+        "src": "/assets/projects/humble-daughter-s2/scenes/02.jpg",
+        "label": "苏家村·村中农户菜地"
+      },
+      {
+        "src": "/assets/projects/humble-daughter-s2/scenes/03.jpg",
+        "label": "深山·村后小路"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-12-08T08:15:08.435Z",
+    "watchUrl": "https://novelquickapp.com/s/sr35VHVYGC0/"
+  },
+  {
+    "slug": "wedding",
+    "title": "婚礼当天我改嫁百万摄影师",
+    "category": "都市 · 情感",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/wedding/cover.jpg",
+    "trailer": "/media/%E5%A9%9A%E7%A4%BC%E5%BD%93%E5%A4%A9%E6%88%91%E6%94%B9%E5%AB%81%E7%99%BE%E4%B8%87%E6%91%84%E5%BD%B1%E5%B8%88/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/wo1f6QnAg5o/",
+    "synopsis": "女主林知夏，婚礼当天被未婚夫周砚当众悔婚。周砚临时宣布要娶林晚晚，还把婚礼费用、酒店赔偿、亲戚脸面全推到林知夏身上。女主被逼到台上无法下场时，站在角落拍照的婚礼摄影师顾沉，拿着相机走上台，替她接住全场羞辱。",
+    "stills": [
+      {
+        "src": "/assets/projects/wedding/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/wedding/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/wedding/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/wedding/characters/01.jpg",
+        "label": "顾沉"
+      },
+      {
+        "src": "/assets/projects/wedding/characters/02.jpg",
+        "label": "林知夏"
+      },
+      {
+        "src": "/assets/projects/wedding/characters/03.jpg",
+        "label": "林晚晚"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/wedding/scenes/01.jpg",
+        "label": "婚礼宴会厅"
+      },
+      {
+        "src": "/assets/projects/wedding/scenes/02.jpg",
+        "label": "摄影工作室"
+      },
+      {
+        "src": "/assets/projects/wedding/scenes/03.jpg",
+        "label": "城市天台"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "ascension-vein",
+    "title": "被挖灵脉后我飞升上仙",
+    "category": "玄幻 · 仙侠",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/ascension-vein/cover.jpg",
+    "trailer": "/media/%E8%A2%AB%E6%8C%96%E7%81%B5%E8%84%89%E5%90%8E%E6%88%91%E9%A3%9E%E5%8D%87%E4%B8%8A%E4%BB%99/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/tEzh1-w6qyU/",
+    "synopsis": "青云剑宗次女苏黎实为始祖上神白黎，十年前替姐献祭深渊，归来反被挖一品灵脉，父母薛重华皆偏袒加害。绝望中苏黎觉醒神格，魔君沧夜一路护持。苏家勾结伪神无极妄图独掌三界，最终揭露阴谋，清算苏家罪责，废黜伪神，定下仙魔无界新规，与沧夜守护两界安宁。",
+    "stills": [],
+    "characters": [
+      {
+        "src": "/assets/projects/ascension-vein/characters/01.jpg",
+        "label": "苏黎"
+      },
+      {
+        "src": "/assets/projects/ascension-vein/characters/02.jpg",
+        "label": "苏曼"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/ascension-vein/scenes/01.jpg",
+        "label": "魔界不夜天  苍穹大殿"
+      },
+      {
+        "src": "/assets/projects/ascension-vein/scenes/02.jpg",
+        "label": "青云剑宗大殿婚礼主版"
+      },
+      {
+        "src": "/assets/projects/ascension-vein/scenes/03.jpg",
+        "label": "青云剑宗大门口"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-12-08T09:07:48.990Z"
+  },
+  {
+    "slug": "second-marriage",
+    "title": "二嫁纨绔",
+    "category": "古装 · 甜宠",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/second-marriage/cover.jpg",
+    "trailer": "/media/%E4%BA%8C%E5%AB%81%E7%BA%A8%E7%BB%94/trailer.mp4",
+    "synopsis": "错嫁三年被离，京城第一贤女沈归晚惨遭白眼狼前夫当众抛弃。本以为人生尽毁，谁料京城第一纨绔世子竟带着一百零八抬天价聘礼强势求娶！婚后沈归晚惊觉，传闻中的废柴世子，在外是杀伐果断、护妻如命的大夏战神，在内却是装病落泪、一口一个好姐姐的顶级绿茶娇夫！最终沈归晚明白，哪有什么贪图贤名，全是他蓄谋已久的极致救赎与偏爱！错嫁三年又如何？二嫁世子，照样被宠入骨！",
+    "stills": [
+      {
+        "src": "/assets/projects/second-marriage/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/second-marriage/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/second-marriage/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/second-marriage/characters/01.jpg",
+        "label": "秦归晚"
+      },
+      {
+        "src": "/assets/projects/second-marriage/characters/02.jpg",
+        "label": "顾濯缨"
+      },
+      {
+        "src": "/assets/projects/second-marriage/characters/03.jpg",
+        "label": "沈晏之"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/second-marriage/scenes/01.jpg",
+        "label": "沈府—郁秀院院落"
+      },
+      {
+        "src": "/assets/projects/second-marriage/scenes/02.jpg",
+        "label": "秋棠院 · 新房内室"
+      },
+      {
+        "src": "/assets/projects/second-marriage/scenes/03.jpg",
+        "label": "沈府—外景 · 大门"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-12-08T08:15:08.435Z"
+  },
+  {
+    "slug": "long-night-fog",
+    "title": "长夜雾尽",
+    "category": "都市 · 情感",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/long-night-fog/cover.jpg",
+    "trailer": "/media/%E9%95%BF%E5%A4%9C%E9%9B%BE%E5%B0%BD/trailer.mp4",
+    "synopsis": "周泗安转行进投行，成了冷面总监褚诤手下的分析师。他刻薄挑剔、公事公办，却总在她看不见的地方替她兜底。\n一次失控的亲近之后，两人默契装作无事；一场旧日案误会，又让她头也不回地决裂离场。等再见面，她身边站着温和妥帖的追求者，他发着高烧赶回来，把她堵在湖畔不否认，不解释，只问她分手了没有。上下级、旧误会、新追求者，这场拉扯谁先认输？",
+    "stills": [
+      {
+        "src": "/assets/projects/long-night-fog/stills/01.jpg",
+        "label": "剧照 01"
+      },
+      {
+        "src": "/assets/projects/long-night-fog/stills/02.jpg",
+        "label": "剧照 02"
+      },
+      {
+        "src": "/assets/projects/long-night-fog/stills/03.jpg",
+        "label": "剧照 03"
+      }
+    ],
+    "characters": [
+      {
+        "src": "/assets/projects/long-night-fog/characters/01.jpg",
+        "label": "周泗安"
+      },
+      {
+        "src": "/assets/projects/long-night-fog/characters/02.jpg",
+        "label": "褚诤"
+      },
+      {
+        "src": "/assets/projects/long-night-fog/characters/03.jpg",
+        "label": "乔露"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/long-night-fog/scenes/01.jpg",
+        "label": "诺森上海总部42层并购部·褚诤合伙人办公室"
+      },
+      {
+        "src": "/assets/projects/long-night-fog/scenes/02.jpg",
+        "label": "世茂滨江公寓·客厅与落地窗"
+      },
+      {
+        "src": "/assets/projects/long-night-fog/scenes/03.jpg",
+        "label": "新加坡纳森路洋房·门外车道与玄关台阶"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-12-08T08:15:08.435Z"
+  },
+  {
     "slug": "reform-world",
     "title": "穿书后不做甜妹，带冷面域主革新书中世界",
     "category": "穿越 · 科幻",
@@ -62,7 +373,7 @@
     "year": "2026",
     "cover": "/assets/projects/dayin/cover.jpg",
     "trailer": "/media/%E5%A4%A7%E8%83%A4%E7%8B%82%E5%A9%BF/trailer.mp4",
-    "watchUrl": "https://novelquickapp.com/s/FGhqPZTXP6A/",
+    "watchUrl": "https://novelquickapp.com/s/1xsMKhStJ4A/",
     "synopsis": "大胤末年，开国皇帝萧烈为扶持孱弱皇孙，大肆清洗功臣。入赘镇国公府三年、受尽轻视的赘婿江野，在岳父苏定山被诬谋反、满门将斩之际，冒死擂响登天鼓，金殿直言朝局，又于法场揭开惊人身世——他竟是早逝太子萧昭流落民间的亲生骨肉。自此，江野凭医武双绝与过人谋略，识毒破局、反杀死士、扳倒东宫、收服镇北强藩、平息瘟疫与弑君之乱，最终被立为皇太孙。面对唾手可得的皇权，他却以医者之心整顿朝政、推行惠民新政，在治好这座江山后选择功成身退，与苏挽归隐药庐。",
     "stills": [
       {
@@ -117,7 +428,7 @@
     "year": "2026",
     "cover": "/assets/projects/tianyuan/cover.jpg",
     "trailer": "/media/%E5%A4%A9%E6%B8%8A%E5%B8%9D%E5%B0%8A%E4%B9%8B%E8%BF%99%E4%B8%AA%E5%A4%A7%E5%B8%88%E5%85%84%E4%B8%8D%E5%A4%AA%E6%AD%A3%E7%BB%8F/trailer.mp4",
-    "watchUrl": "https://novelquickapp.com/s/__nMadtj4YM/",
+    "watchUrl": "https://novelquickapp.com/s/6LkYk0dEHW8/",
     "synopsis": "太墟宗首席弟子陆小川，身负混沌大道圣体，却因体内“混沌黑洞”吞噬灵力，十年困在炼气境，只能靠“知识付费”、收挑战金、接各种活来搞钱喂养黑洞，低调自保。外人眼里他懒惰贪财，新入门的公主苍灵儿更把他当骗子。但在一次次危机中，她发现这位看似不正经的“大师兄”其实深藏不露：能点破修炼瓶颈、打败强敌，还能守护宗门。面对外部势力的不断施压，陆小川被迫一次次出手，一边继续插科打诨收灵石，一边暗中把太墟宗推向北荒巅峰。",
     "stills": [
       {
@@ -172,7 +483,7 @@
     "year": "2026",
     "cover": "/assets/projects/save-her/cover.jpg",
     "trailer": "/media/%E5%A5%B9%E4%B8%8D%E7%88%B1%E6%88%91%EF%BC%8C%E6%88%91%E5%81%8F%E8%A6%81%E6%95%91%E5%A5%B9/trailer.mp4",
-    "watchUrl": "https://novelquickapp.com/s/NvPPpslLJMI/",
+    "watchUrl": "https://novelquickapp.com/s/bQnKnO_pGps/",
     "synopsis": "会计苏念重生回到母亲被骗前夕。前世，母亲王秀珍偏心儿子，轻信“干儿子”周伟，把积蓄、抚恤金和老房子一步步交出去，最后落魄离世，临终仍怨苏念。重来一次，苏念明知母亲不信她、弟弟也被人利用，仍选择用合法证据阻止骗局。她查批号、流水、登记信息，联手反诈民警追出诈骗团伙资金链。最终周伟落网，部分案款追回，母亲也终于看清真相。结局没有强行和解，只剩母女在笨拙修补中继续生活。",
     "stills": [
       {
@@ -214,61 +525,6 @@
       {
         "src": "/assets/projects/save-her/scenes/03.jpg",
         "label": "银行大厅"
-      }
-    ],
-    "managed": true,
-    "createdAt": "2026-07-29T07:14:59.371Z"
-  },
-  {
-    "slug": "wedding",
-    "title": "婚礼当天我改嫁百万摄影师",
-    "category": "都市 · 情感",
-    "format": "AIGC 叙事短剧",
-    "year": "2026",
-    "cover": "/assets/projects/wedding/cover.jpg",
-    "trailer": "/media/%E5%A9%9A%E7%A4%BC%E5%BD%93%E5%A4%A9%E6%88%91%E6%94%B9%E5%AB%81%E7%99%BE%E4%B8%87%E6%91%84%E5%BD%B1%E5%B8%88/trailer.mp4",
-    "watchUrl": "https://novelquickapp.com/s/1-g9asY6q64/",
-    "synopsis": "女主林知夏，婚礼当天被未婚夫周砚当众悔婚。周砚临时宣布要娶林晚晚，还把婚礼费用、酒店赔偿、亲戚脸面全推到林知夏身上。女主被逼到台上无法下场时，站在角落拍照的婚礼摄影师顾沉，拿着相机走上台，替她接住全场羞辱。",
-    "stills": [
-      {
-        "src": "/assets/projects/wedding/stills/01.jpg",
-        "label": "剧照 01"
-      },
-      {
-        "src": "/assets/projects/wedding/stills/02.jpg",
-        "label": "剧照 02"
-      },
-      {
-        "src": "/assets/projects/wedding/stills/03.jpg",
-        "label": "剧照 03"
-      }
-    ],
-    "characters": [
-      {
-        "src": "/assets/projects/wedding/characters/01.jpg",
-        "label": "顾沉"
-      },
-      {
-        "src": "/assets/projects/wedding/characters/02.jpg",
-        "label": "林知夏"
-      },
-      {
-        "src": "/assets/projects/wedding/characters/03.jpg",
-        "label": "林晚晚"
-      }
-    ],
-    "scenes": [
-      {
-        "src": "/assets/projects/wedding/scenes/01.jpg",
-        "label": "婚礼宴会厅"
-      },
-      {
-        "src": "/assets/projects/wedding/scenes/02.jpg",
-        "label": "摄影工作室"
-      },
-      {
-        "src": "/assets/projects/wedding/scenes/03.jpg",
-        "label": "城市天台"
       }
     ],
     "managed": true,
@@ -392,7 +648,7 @@
     "year": "2026",
     "cover": "/assets/projects/half-life-spring/cover.jpg",
     "trailer": "/media/%E4%B8%80%E9%92%88%E7%BC%9D%E5%9B%9E%E5%8D%8A%E7%94%9F%E6%98%A5/trailer.mp4",
-    "watchUrl": "https://novelquickapp.com/s/3jv8cZgymRw/",
+    "watchUrl": "https://novelquickapp.com/s/8Ds4r8WM4uk/",
     "synopsis": "老裁缝周明山独守老巷裁缝铺，靠缝补手艺勉强度日。他因救治低血糖晕倒的退休舞蹈家沈玉兰，反被其子沈海涛诬陷偷窃金镯子。沈海涛与银龄服饰公司老板罗广福合谋，伪造授权书、买通营销号网暴周明山，企图侵占沈玉兰房产。沈玉兰清醒后，通过旧旗袍纽扣中的录音芯片向周明山求救。周明山联合社区老人、老厂同事和公益律师，一针一线拼凑证据，最终揭露骗局。真相大白后，周明山在废墟上重开裁缝铺，更名“一针缝回半生春”。那把老缝纫机重新响起，缝补的不仅是旧衣，更是被世俗偏见撕破的晚年尊严。",
     "stills": [
       {
@@ -438,5 +694,89 @@
     ],
     "managed": true,
     "createdAt": "2026-07-29T07:14:59.371Z"
+  },
+  {
+    "slug": "awakening-system",
+    "title": "觉醒较真系统，我专治不服",
+    "category": "都市 · 爽文",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/awakening-system/cover.jpg",
+    "trailer": "/media/%E8%A7%89%E9%86%92%E8%BE%83%E7%9C%9F%E7%B3%BB%E7%BB%9F%EF%BC%8C%E6%88%91%E4%B8%93%E6%B2%BB%E4%B8%8D%E6%9C%8D/trailer.mp4",
+    "watchUrl": "https://novelquickapp.com/s/5wF8aAVFvms/",
+    "synopsis": "向来温和退让的上班族包星，因游戏账号被卖家恶意找回激活较真系统。他留存完整证据，依靠法律拿回损失。生活里邻里纠纷、违规企业、消费陷阱不断侵扰，他联合律师赵世镜、唐欣然，凭借完备证据与正规诉讼反击侵权行为。系统进阶后，包星选择挺身而出，为更多受损害的普通人发声，组建维权团队，理性合法化化解各类维权难题。",
+    "stills": [],
+    "characters": [
+      {
+        "src": "/assets/projects/awakening-system/characters/01.jpg",
+        "label": "包星（常服）"
+      },
+      {
+        "src": "/assets/projects/awakening-system/characters/02.jpg",
+        "label": "赵世镜（赵大状）（常服）"
+      },
+      {
+        "src": "/assets/projects/awakening-system/characters/03.jpg",
+        "label": "较真系统"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/awakening-system/scenes/01.jpg",
+        "label": "高级律所·幻想办公室（脑内幻想） · 内"
+      },
+      {
+        "src": "/assets/projects/awakening-system/scenes/02.jpg",
+        "label": "公司·HR办公室 · 内"
+      },
+      {
+        "src": "/assets/projects/awakening-system/scenes/03.jpg",
+        "label": "新小区·包星家 · 内"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-12-08T09:07:48.990Z"
+  },
+  {
+    "slug": "spring-city-pot",
+    "title": "守住一口锅 · 春城开满花",
+    "category": "年代 · 温情",
+    "format": "AIGC 叙事短剧",
+    "year": "2026",
+    "cover": "/assets/projects/spring-city-pot/cover.jpg",
+    "trailer": "/media/%E5%AE%88%E4%BD%8F%E4%B8%80%E5%8F%A3%E9%94%85%E6%98%A5%E5%9F%8E%E5%BC%80%E6%BB%A1%E8%8A%B1/trailer.mp4",
+    "synopsis": "1998年的春城，丈夫沙宝意外身亡后，张小玖不仅失去住所和生计，还被合伙人赵苏磊以伪造赌债侵吞老店。她没有抛下患有认知障碍的婆婆王秀娥，而是靠一口馄饨锅艰难谋生。王秀娥无意间恢复药膳记忆，使小摊逐渐走红，当年受她资助的学生周堪也循迹归来，教张小玖经营、记账和依法取证。面对赵苏磊制造的食品安全风波、停摊断供、监护评估及店铺争夺，张小玖从被动忍受成长为敢于维护自身权益的经营者。最终，王秀娥昔日的学生们共同补齐证据链，揭穿赵苏磊伪造债务、侵占店铺的真相。张小玖为丈夫洗清污名、依法拿回老店，并将重新燃起的灶火化作帮助困难者的“王老师爱心碗”。",
+    "stills": [],
+    "characters": [
+      {
+        "src": "/assets/projects/spring-city-pot/characters/01.jpg",
+        "label": "周堪"
+      },
+      {
+        "src": "/assets/projects/spring-city-pot/characters/02.jpg",
+        "label": "张小玖"
+      },
+      {
+        "src": "/assets/projects/spring-city-pot/characters/03.jpg",
+        "label": "王秀娥"
+      }
+    ],
+    "scenes": [
+      {
+        "src": "/assets/projects/spring-city-pot/scenes/01.jpg",
+        "label": "乡村旧学校（日景）"
+      },
+      {
+        "src": "/assets/projects/spring-city-pot/scenes/02.jpg",
+        "label": "张记老店门口"
+      },
+      {
+        "src": "/assets/projects/spring-city-pot/scenes/03.jpg",
+        "label": "馄饨摊正面镜头"
+      }
+    ],
+    "managed": true,
+    "createdAt": "2026-12-08T17:48:28.147Z",
+    "watchUrl": "https://novelquickapp.com/s/zK6xaCyI07c/"
   }
 ]

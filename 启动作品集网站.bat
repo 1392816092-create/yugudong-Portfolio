@@ -2,16 +2,10 @@
 setlocal
 cd /d "%~dp0"
 
-set "HOST=0.0.0.0"
-set "PORT=3000"
-set "ADMIN_PASSWORD=admin123"
-set "SITE_URL=http://127.0.0.1:3000/"
+set "HOST=127.0.0.1"
+set "PORT=3002"
+set "SITE_URL=http://127.0.0.1:3002/"
 set "NODE_EXE=F:\Portfolio\.tools\nodejs\node.exe"
-set "LAN_IP="
-
-for /f "usebackq delims=" %%I in (`powershell -NoProfile -Command "$ip=(Get-NetIPConfiguration ^| Where-Object {$_.IPv4DefaultGateway -ne $null -and $_.NetAdapter.Status -eq 'Up' -and $_.NetAdapter.HardwareInterface} ^| ForEach-Object {$_.IPv4Address.IPAddress} ^| Select-Object -First 1); if($ip){$ip}"`) do set "LAN_IP=%%I"
-if not defined LAN_IP set "LAN_IP=127.0.0.1"
-set "LAN_URL=http://%LAN_IP%:%PORT%/"
 
 if exist "%NODE_EXE%" goto node_ready
 
@@ -60,8 +54,6 @@ if errorlevel 1 (
 :open_site
 echo Opening %SITE_URL%
 echo.
-echo Local network address: %LAN_URL%
-echo Open this address on a phone or another computer connected to the same Wi-Fi.
 start "" "%SITE_URL%"
 echo.
 pause

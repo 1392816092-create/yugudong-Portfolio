@@ -1,4 +1,5 @@
 import rawSiteContent from "../content/site.json"
+import { homePlateFields, homeSceneEdition, plateDefaults, retiredPlates, type HomePlateField, type HomeSceneEdition } from "@/floral-edition"
 
 export type TextEntry = {
   period: string
@@ -34,6 +35,8 @@ export type SiteContent = {
   home: {
     titleLine1: string
     titleLine2: string
+    coverTitle?: string
+    coverEntry?: string
     description: string
     cta: string
     baseImage: string
@@ -43,7 +46,12 @@ export type SiteContent = {
     imagePosition: string
     mobileImagePosition: string
     revealHint: string
-  }
+    browseLabel?: string
+    depthHint?: string
+    directoryTitle?: string
+    directoryKicker?: string
+    sceneEdition?: HomeSceneEdition
+  } & Partial<Record<HomePlateField, string>>
   projects: {
     eyebrow: string
     title: string
@@ -158,4 +166,29 @@ export type SiteContent = {
   }
 }
 
-export const defaultSiteContent = rawSiteContent as SiteContent
+// Add the new edition without migrating or overwriting the archived tree pair in the CMS.
+export const floralHomeDefaults = {
+  ...plateDefaults,
+  sceneEdition: "glass",
+  browseLabel: "浏览栏目",
+  depthHint: "下滑看叠景",
+  directoryTitle: "作品集导览",
+  directoryKicker: "PORTFOLIO INDEX",
+} as const
+
+export function withFloralHomeDefaults(site: SiteContent): SiteContent {
+  const home = {
+    ...floralHomeDefaults,
+    ...site.home,
+    coverTitle: site.home.coverTitle?.trim() || `${site.identity.name}作品集`,
+    coverEntry: site.home.coverEntry?.trim() || "ENTER",
+    sceneEdition: homeSceneEdition(site.home.sceneEdition),
+  }
+  // Adopt the new scene for a saved stock preset, never an editor's uploaded artwork.
+  for (const field of homePlateFields) {
+    if (!home[field] || retiredPlates[field]?.includes(home[field])) home[field] = plateDefaults[field]
+  }
+  return { ...site, home }
+}
+
+export const defaultSiteContent = withFloralHomeDefaults(rawSiteContent as SiteContent)

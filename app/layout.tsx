@@ -3,7 +3,11 @@ import type { ReactNode } from "react"
 
 import "@fontsource/inter/400.css"
 import "@fontsource/inter/500.css"
+import "../public/portfolio-palette.css"
+import "../public/portfolio-ascii.css"
 import "@/index.css"
+import "@/portfolio-edition.css"
+import "../public/portfolio-navigation.css"
 
 export const metadata: Metadata = {
   title: "余国栋｜AIGC执行导演作品集",

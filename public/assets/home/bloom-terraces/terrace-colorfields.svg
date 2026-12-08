@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
+  <title>叠蓝花谷</title>
+  <desc>一幅由纸色天空、淡金日轮、雾蓝远山、蓝灰山肩、河谷和靛蓝坡地组成的分层插画。</desc>
+  <!-- The base view is the complete admin preview. The named views expose independent parallax plates. -->
+  <view id="paper-sky" viewBox="0 941 1672 941"/>
+  <view id="ice-ridges" viewBox="0 1882 1672 941"/>
+  <view id="blue-shoulders" viewBox="0 2823 1672 941"/>
+  <view id="river-valley" viewBox="0 3764 1672 941"/>
+  <view id="flower-terraces" viewBox="0 4705 1672 941"/>
+  <defs>
+    <linearGradient id="paper-light" x2="0" y2="1">
+      <stop stop-color="#f3f3ee"/>
+      <stop offset=".53" stop-color="#e9e9e2"/>
+      <stop offset="1" stop-color="#d7dfeb"/>
+    </linearGradient>
+    <radialGradient id="sun-air">
+      <stop offset=".63" stop-color="#fff0b5" stop-opacity=".40"/>
+      <stop offset="1" stop-color="#fff0b5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice-light" gradientUnits="userSpaceOnUse" x1="775" y1="270" x2="775" y2="570">
+      <stop stop-color="#adbcd1"/>
+      <stop offset="1" stop-color="#9aafcb"/>
+    </linearGradient>
+    <linearGradient id="shoulder-light" gradientUnits="userSpaceOnUse" x1="775" y1="325" x2="775" y2="680">
+      <stop stop-color="#92a7c5"/>
+      <stop offset=".53" stop-color="#859dc0"/>
+      <stop offset="1" stop-color="#7490b8"/>
+    </linearGradient>
+    <linearGradient id="valley-light" gradientUnits="userSpaceOnUse" x1="795" y1="405" x2="885" y2="890">
+      <stop stop-color="#839bbe"/>
+      <stop offset=".36" stop-color="#7893b8"/>
+      <stop offset=".71" stop-color="#607fac"/>
+      <stop offset="1" stop-color="#4c6c9f"/>
+    </linearGradient>
+    <radialGradient id="river-air" gradientUnits="userSpaceOnUse" cx="1010" cy="553" r="289" gradientTransform="translate(-355 224) scale(1.35 .595)">
+      <stop stop-color="#dce1d8" stop-opacity=".33"/>
+      <stop offset=".55" stop-color="#bdd1db" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#bdd1db" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bank-light" gradientUnits="userSpaceOnUse" x1="600" y1="505" x2="680" y2="920">
+      <stop stop-color="#6483ad"/>
+      <stop offset=".59" stop-color="#4c70a2"/>
+      <stop offset="1" stop-color="#3b5e91"/>
+    </linearGradient>
+    <linearGradient id="surface-light" gradientUnits="userSpaceOnUse" x1="1010" y1="556" x2="1130" y2="841">
+      <stop stop-color="#e3dfbd"/>
+      <stop offset=".23" stop-color="#d2dcd8"/>
+      <stop offset=".58" stop-color="#aac2d2"/>
+      <stop offset="1" stop-color="#789cbf"/>
+    </linearGradient>
+    <path id="valley-shape" d="M0 327 43 321 96 335 136 342 170 362 223 374 275 399 328 416 370 440 417 442 451 459 490 461 532 476 573 480 606 501 653 511Q676 521 687 526L722 523Q747 527 760 536L793 535Q819 543 840 549L883 539Q904 546 926 553L959 548Q980 553 996 558Q1025 555 1043 549L1081 529 1118 525 1160 506 1204 499 1238 474 1280 461 1322 458 1359 438 1404 429 1452 404 1501 397 1558 365 1618 360 1672 342V941H0Z"/>
+    <path id="bank-shape" d="M0 410 54 419 107 427 161 445 196 450 238 472 275 480 316 504 345 514 387 544 440 562 476 585 521 594 555 616 608 640 646 646 693 675 728 679 773 707 816 709 856 731 898 740 943 767 981 771 1026 792 1092 807 1151 822 1211 835 1260 826 1318 807 1374 789 1429 770 1486 741 1552 727 1606 690 1672 671V941H0Z"/>
+    <path id="channel" d="M952 554c25 4 50 12 72 19 15 5 27 12 46 18 17 7 39 13 31 22-7 10-31 16-47 26-13 7-17 14-7 22 12 9 54 17 82 22 49 9 113 22 171 43 66 23 104 45 110 70 7 29-22 50-59 71-36 21-73 38-82 74h-140c39-43 112-82 152-112 36-26 9-49-36-67-59-24-111-33-167-46-47-11-96-26-102-48-5-18 22-29 46-40 20-9 42-17 47-23 4-5-12-11-28-17-20-8-38-17-57-23-12-4-25-9-32-11z"/>
+    <clipPath id="valley-land"><use href="#valley-shape"/></clipPath>
+    <clipPath id="bank-land"><use href="#bank-shape"/></clipPath>
+    <clipPath id="waterline"><use href="#channel"/></clipPath>
+    <radialGradient id="turf-light">
+      <stop stop-color="#a6bc9c" stop-opacity=".59"/>
+      <stop offset=".54" stop-color="#95af9d" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#92ad9b" stop-opacity="0"/>
+    </radialGradient>
+    <path id="short-grass" d="M0 0q2-4 0-6 4 1 4 6zm6 0q2-4 7-6-3 4-4 6zM15 0q0-2-2-3 5 0 6 3zm6 0q3-3 7-4-4 3-4 4z"/>
+    <path id="slope-grass" d="M0 0q0-6-4-9 7 3 7 9zm6 0q3-7 10-10-5 5-7 10zm14 0q0-5-4-8 7 2 8 8zm12 0q4-10 11-12-5 5-7 12zm15 0q0-4-4-6 7 1 8 6z"/>
+    <g id="sky">
+      <rect width="1672" height="941" fill="url(#paper-light)"/>
+      <circle cx="977" cy="354" r="116" fill="url(#sun-air)"/>
+      <circle cx="977" cy="354" r="77" fill="#f7e7a8"/>
+    </g>
+    <g id="ridges">
+      <path fill="url(#ice-light)" d="M0 205 47 189 85 198 126 181 161 188 198 210 225 216 269 248 304 254 333 276 381 282 420 313 471 327 536 370 581 379 624 370 655 387 696 380 745 405 789 398 825 409 871 395 903 397 947 376 976 388 1005 400 1041 392 1077 368 1104 373 1144 342 1188 330 1224 308 1269 311 1319 286 1364 275 1407 245 1446 227 1491 196 1540 184 1582 161 1618 170 1672 154V941H0Z"/>
+      <path fill="#c0ccda" opacity=".46" d="m126 181 35 7 37 22 27 6 44 32 35 6 29 22-49-8-37-16-25-4-40-21-22-2zM1188 330l36-22 45 3 50-25 45-11 43-30 39-18 45-31 49-12-38 28-32 11-33 30-47 19-35 31-40 7-34 25z"/>
+    </g>
+    <g id="shoulders">
+      <path fill="url(#shoulder-light)" d="M0 268 49 255 103 268 152 281 180 306 216 319 256 352 291 364 320 390 369 393 398 407 439 409 467 431 511 449 545 469 592 475 634 467 674 472 710 457 742 460 771 443 808 449 842 459 874 459 909 475 954 478 1007 469 1052 443 1099 443 1145 419 1188 412 1225 388 1261 381 1300 351 1342 343 1374 319 1416 311 1476 277 1519 272 1557 249 1614 254 1672 243V941H0Z"/>
+      <path fill="#a9bbd2" opacity=".22" d="m216 319 40 33 35 12 29 26 49 3 29 14 41 2 28 22-65-8-35 5-46-12-48-6-37-28-45-23zM1145 419l43-7 37-24 36-7 39-30 42-8 32-24 42-8 60-34 43-5-58 34-30 9-42 31-52 12-35 23-57 10-36 24z"/>
+    </g>
+    <g id="valley">
+      <use href="#valley-shape" fill="url(#valley-light)"/>
+      <path fill="#4e70a2" opacity=".22" d="M28 370c112 3 153 34 239 55l58 35c58 9 104 22 148 47 29 5 65 9 92 10l56 26c-81-1-139-22-187-27-50-6-68-6-94-8-30-2-46-18-74-26l-63-8-71-31-50-4zM1184 520c75-33 115-39 158-45 45-19 105-38 150-43l75-36 63-8-66 38c-41 7-110 23-144 47l-60 10-59 28z"/>
+      <use href="#valley-shape" fill="url(#river-air)"/>
+      <g clip-path="url(#valley-land)">
+        <g fill="url(#turf-light)" opacity=".82">
+          <ellipse cx="792" cy="607" rx="290" ry="96" transform="rotate(14 792 607)"/>
+          <ellipse cx="1240" cy="594" rx="295" ry="94" transform="rotate(-14 1240 594)"/>
+          <ellipse cx="1438" cy="687" rx="223" ry="94" transform="rotate(8 1438 687)"/>
+        </g>
+        <g fill="url(#turf-light)" opacity=".56">
+          <path d="M738 589c44 6 69 12 119 18 43 5 65 16 106 33-59-1-88-17-128-20-41-3-64-14-97-31Z"/>
+          <path d="M1107 650c31-23 71-31 106-42 39-11 69-24 112-30-36 17-62 24-104 38-38 12-70 15-114 34Z"/>
+          <path d="M1214 663c66-16 96-13 157-16 55-4 82-16 111-14-31 14-66 22-117 23-60 0-109 10-151 7Z"/>
+        </g>
+        <g fill="#c2cba7" opacity=".43">
+          <use href="#short-grass" transform="translate(605 532) rotate(12) scale(.44)"/>
+          <use href="#short-grass" transform="translate(669 555) rotate(7) scale(.50)"/>
+          <use href="#short-grass" transform="translate(718 567) rotate(12) scale(.47)"/>
+          <use href="#short-grass" transform="translate(748 575) rotate(4) scale(.63)"/>
+          <use href="#short-grass" transform="translate(802 598) rotate(11) scale(.48)"/>
+          <use href="#short-grass" transform="translate(820 587) rotate(5) scale(.58 .69)"/>
+          <use href="#short-grass" transform="translate(845 614) rotate(8) scale(.71)"/>
+          <use href="#short-grass" transform="translate(879 610) rotate(4) scale(.68 .76)"/>
+          <use href="#short-grass" transform="translate(904 623) rotate(12) scale(.71)"/>
+          <use href="#short-grass" transform="translate(930 643) rotate(2) scale(.61)"/>
+          <use href="#short-grass" transform="translate(953 641) rotate(9) scale(.58 .84)"/>
+          <use href="#short-grass" transform="translate(968 669) rotate(7) scale(.79)"/>
+          <use href="#short-grass" transform="translate(1124 625) rotate(-4) scale(.63)"/>
+          <use href="#short-grass" transform="translate(1144 642) rotate(-8) scale(.79)"/>
+          <use href="#short-grass" transform="translate(1167 637) rotate(-6) scale(.63 .77)"/>
+          <use href="#short-grass" transform="translate(1184 617) rotate(-6) scale(.55)"/>
+          <use href="#short-grass" transform="translate(1211 613) rotate(-10) scale(.81 .82)"/>
+          <use href="#short-grass" transform="translate(1206 585) rotate(-11) scale(.68)"/>
+          <use href="#short-grass" transform="translate(1255 578) rotate(-8) scale(.81)"/>
+          <use href="#short-grass" transform="translate(1273 604) rotate(-2) scale(.59 .73)"/>
+          <use href="#short-grass" transform="translate(1296 563) rotate(-9) scale(.60)"/>
+          <use href="#short-grass" transform="translate(1338 542) rotate(-10) scale(.49)"/>
+          <use href="#short-grass" transform="translate(1376 547) rotate(-6) scale(.70)"/>
+          <use href="#short-grass" transform="translate(1288 667) rotate(4) scale(.76 .87)"/>
+          <use href="#short-grass" transform="translate(1333 679) rotate(8) scale(.81)"/>
+          <use href="#short-grass" transform="translate(1362 663) rotate(5) scale(.64 .78)"/>
+          <use href="#short-grass" transform="translate(1392 695) rotate(4) scale(.68)"/>
+          <use href="#short-grass" transform="translate(1443 709) rotate(9) scale(.95)"/>
+        </g>
+      </g>
+      <use href="#channel" fill="#5779a8" stroke="#5779a8" stroke-width="7" stroke-opacity=".30" stroke-linejoin="round"/>
+      <use href="#channel" fill="url(#surface-light)"/>
+      <g clip-path="url(#waterline)">
+        <path fill="#f1e8bb" opacity=".50" d="M950 553c38 10 71 19 105 35 33 14 49 19 30 30-12 7-36 11-51 20l21-13c19-12 33-14 28-20-10-10-33-15-54-24-23-10-45-16-79-28z"/>
+        <path fill="#e7e9dd" opacity=".29" d="M1074 677c23 5 54 9 84 17-40-5-66-7-84-17zm69 31c26 2 73 11 98 22-37-7-74-15-98-22zm68 27c45 7 66 17 87 26-34-6-59-15-87-26z"/>
+        <path fill="#547ca8" opacity=".21" d="M987 641c40-22 65-28 82-34-14 9-43 18-55 31-6 8-8 16 4 24-17-4-22-13-31-21zm181 68c80 10 112 25 135 36-45-13-90-23-135-36z"/>
+      </g>
+    </g>
+    <g id="banks">
+      <use href="#bank-shape" fill="url(#bank-light)"/>
+      <path fill="#315385" opacity=".26" d="M0 465 58 469 118 493 175 494 243 527 288 538 347 568 397 579 464 611 513 639 571 654 629 685 691 698 794 739 852 759 784 755 721 734 654 727 599 704 533 694 480 676 399 656 355 633 289 630 234 602 177 597 108 570 53 569 0 545z"/>
+      <g clip-path="url(#bank-land)">
+        <g fill="url(#turf-light)">
+          <ellipse cx="521" cy="635" rx="346" ry="89" transform="rotate(26 521 635)"/>
+          <ellipse cx="943" cy="805" rx="260" ry="70" transform="rotate(15 943 805)"/>
+          <ellipse cx="1466" cy="802" rx="275" ry="90" transform="rotate(-17 1466 802)"/>
+        </g>
+        <g fill="url(#turf-light)" opacity=".56">
+          <path d="M454 599c69 20 99 42 151 60s110 39 163 79c-74-21-103-41-162-63s-87-42-152-76Z"/>
+          <path d="M1297 854c43-24 92-42 136-57 60-19 87-42 141-48-39 21-83 38-130 55-52 20-87 37-147 50Z"/>
+        </g>
+        <g fill="#b3c2a0" opacity=".53">
+          <use href="#slope-grass" transform="translate(334 535) rotate(12) scale(.58)"/>
+          <use href="#short-grass" transform="translate(375 563) rotate(12) scale(.85)"/>
+          <use href="#slope-grass" transform="translate(410 573) rotate(15) scale(.58)"/>
+          <use href="#slope-grass" transform="translate(473 606) rotate(13) scale(.77)"/>
+          <use href="#short-grass" transform="translate(516 624) rotate(12) scale(.88)"/>
+          <use href="#slope-grass" transform="translate(555 641) rotate(11) scale(.66)"/>
+          <use href="#short-grass" transform="translate(584 659) rotate(13) scale(.84 1.12)"/>
+          <use href="#short-grass" transform="translate(613 680) rotate(12) scale(.73 .90)"/>
+          <use href="#slope-grass" transform="translate(630 668) rotate(15) scale(.79)"/>
+          <use href="#short-grass" transform="translate(664 692) rotate(14) scale(.95)"/>
+          <use href="#slope-grass" transform="translate(700 702) rotate(11) scale(.65)"/>
+          <use href="#short-grass" transform="translate(723 718) rotate(10) scale(.96 1.11)"/>
+          <use href="#slope-grass" transform="translate(755 733) rotate(12) scale(.89)"/>
+          <use href="#short-grass" transform="translate(800 739) rotate(11) scale(1.02)"/>
+          <use href="#short-grass" transform="translate(812 760) rotate(10) scale(.88 1.22)"/>
+          <use href="#slope-grass" transform="translate(840 764) rotate(8) scale(.75)"/>
+          <use href="#short-grass" transform="translate(887 778) rotate(11) scale(.90)"/>
+          <use href="#slope-grass" transform="translate(920 795) rotate(9) scale(.94)"/>
+          <use href="#slope-grass" transform="translate(1338 834) rotate(-11) scale(.92)"/>
+          <use href="#short-grass" transform="translate(1361 822) rotate(-8) scale(.91 1.17)"/>
+          <use href="#short-grass" transform="translate(1390 803) rotate(-7) scale(1.02)"/>
+          <use href="#slope-grass" transform="translate(1422 797) rotate(-12) scale(.77)"/>
+          <use href="#short-grass" transform="translate(1459 798) rotate(-10) scale(.88 1.03)"/>
+          <use href="#slope-grass" transform="translate(1477 776) rotate(-11) scale(.95)"/>
+          <use href="#short-grass" transform="translate(1520 767) rotate(-13) scale(.82)"/>
+          <use href="#short-grass" transform="translate(1545 763) rotate(-7) scale(.75 1.06)"/>
+          <use href="#slope-grass" transform="translate(1566 750) rotate(-13) scale(.88)"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+  <use href="#sky"/>
+  <use href="#ridges"/>
+  <use href="#shoulders"/>
+  <use href="#valley"/>
+  <use href="#banks"/>
+  <use href="#sky" y="941"/>
+  <use href="#ridges" y="1882"/>
+  <use href="#shoulders" y="2823"/>
+  <use href="#valley" y="3764"/>
+  <use href="#banks" y="4705"/>
+</svg>

@@ -3,7 +3,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 const maxAgeSeconds = 12 * 60 * 60
 
 function secret() {
-  const value = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || ""
+  const value = process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_PASSWORD || "yuguodong123."
   if (!value || value === "admin123") throw new Error("后台安全密钥尚未配置")
   return value
 }
@@ -44,7 +44,7 @@ export function requireAdmin(request: Request) {
 }
 
 export function securePasswordMatch(value: string) {
-  const expected = process.env.ADMIN_PASSWORD || ""
+  const expected = process.env.ADMIN_PASSWORD || "yuguodong123."
   if (!expected || expected === "admin123") return false
   const left = Buffer.from(value)
   const right = Buffer.from(expected)

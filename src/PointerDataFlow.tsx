@@ -28,7 +28,9 @@ const revealPalette = [
   "#ff8fb1",
 ]
 const ambientPalette = ["#63d6e5", "#8ee9f3", "#d7fbff"]
-export function PointerDataFlow({ mode }: { mode: DataFlowMode }) {
+const editionPalette = ["#44757a", "#79a5a6", "#627c92"]
+
+export function PointerDataFlow({ mode, palette }: { mode: DataFlowMode; palette?: "edition" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -41,6 +43,13 @@ export function PointerDataFlow({ mode }: { mode: DataFlowMode }) {
 
     const context = canvas.getContext("2d")
     if (!context) return
+    let ambientColors = ambientPalette
+    if (palette === "edition") {
+      const theme = getComputedStyle(canvas)
+      ambientColors = editionPalette.map((fallback, index) =>
+        theme.getPropertyValue(`--edition-flow-color-${index + 1}`).trim() || fallback,
+      )
+    }
 
     let particles: DataParticle[] = []
     let frame = 0
@@ -55,6 +64,7 @@ export function PointerDataFlow({ mode }: { mode: DataFlowMode }) {
     let cssWidth = 1
     let cssHeight = 1
     let dpr = 1
+    const revealSurface = mode === "reveal" ? canvas.closest(".home-reveal") : null
 
     const resize = () => {
       const bounds = canvas.getBoundingClientRect()
@@ -102,7 +112,7 @@ export function PointerDataFlow({ mode }: { mode: DataFlowMode }) {
           ? layer === "white" || layer === "white-outer"
             ? "#ffffff"
             : revealPalette[Math.floor(Math.random() * revealPalette.length)]
-          : ambientPalette[Math.floor(Math.random() * ambientPalette.length)],
+          : ambientColors[Math.floor(Math.random() * ambientColors.length)],
       layer,
     })
 
@@ -281,6 +291,12 @@ export function PointerDataFlow({ mode }: { mode: DataFlowMode }) {
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return
+      if (revealSurface && event.target instanceof Node && !revealSurface.contains(event.target)) return
+      if (palette === "edition" && event.target instanceof Element
+        && event.target.closest(".edition-paper, .edition-header, .site-footer")) {
+        previousX = previousY = -999
+        return
+      }
 
       const bounds = canvas.getBoundingClientRect()
       const x = mode === "reveal" ? cssWidth / 2 : event.clientX - bounds.left
@@ -326,7 +342,7 @@ export function PointerDataFlow({ mode }: { mode: DataFlowMode }) {
       if (frame) window.cancelAnimationFrame(frame)
       particles = []
     }
-  }, [mode])
+  }, [mode, palette])
 
   return <canvas className={`pointer-data-flow pointer-data-flow--${mode}`} ref={canvasRef} aria-hidden="true" />
 }

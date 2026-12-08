@@ -28,8 +28,8 @@ const promptLibraryRoot = path.join(root, "local-content", "prompt-library")
 const projectsFile = path.join(contentRoot, "projects.json")
 const siteFile = path.join(contentRoot, "site.json")
 const host = process.env.HOST || "127.0.0.1"
-const port = Number(process.env.PORT || 3000)
-const adminPassword = process.env.ADMIN_PASSWORD || "admin123"
+const port = Number(process.env.PORT || 3002)
+const adminPassword = process.env.ADMIN_PASSWORD || "yuguodong123."
 const development = process.argv.includes("--dev")
 const nextServer = next({
   dev: development,
@@ -254,7 +254,17 @@ function requireAdmin(request, response, next) {
   next()
 }
 
-const imageFields = new Set(["cover", "stills", "characters", "scenes", "baseImage", "revealImage"])
+const homeMediaNames = {
+  baseImage: "base", revealImage: "reveal", farFlowers: "meadow", nearFlowers: "iris",
+  fieldHaze: "distant-field", middleFlowers: "middle-stems", edgeLeaves: "edge-leaves",
+  meadowLight: "sunlit-wildflowers", overheadBranch: "canopy-blooms",
+  continuityValley: "continuity-valley", continuityFront: "continuity-front",
+  terraceValley: "terrace-valley", terraceFlock: "terrace-flock", terraceMeadow: "terrace-meadow",
+  terraceMeadowMobile: "terrace-meadow-mobile",
+  terraceFlowers: "terrace-flowers", terraceEdge: "terrace-edge", terraceObserver: "terrace-observer",
+  terraceCanopy: "terrace-canopy", terraceSill: "terrace-sill",
+}
+const imageFields = new Set(["cover", "stills", "characters", "scenes", ...Object.keys(homeMediaNames)])
 const upload = multer({
   storage: multer.diskStorage({
     destination: uploadTempRoot,
@@ -286,10 +296,7 @@ const projectUpload = upload.fields([
   { name: "characters", maxCount: 12 },
   { name: "scenes", maxCount: 12 },
 ])
-const homeMediaUpload = upload.fields([
-  { name: "baseImage", maxCount: 1 },
-  { name: "revealImage", maxCount: 1 },
-])
+const homeMediaUpload = upload.fields(Object.keys(homeMediaNames).map((name) => ({ name, maxCount: 1 })))
 
 app.disable("x-powered-by")
 app.use(express.json({ limit: "1mb" }))
@@ -317,14 +324,27 @@ app.get("/api/admin/status", requireAdmin, (_request, response) => {
   response.json({ authenticated: true })
 })
 
+// Media is served from Cloudflare R2 in production; mirror that rewrite locally
+// so the local preview and the deployed build hand out identical URLs.
+const mediaBase = (process.env.NEXT_PUBLIC_MEDIA_BASE || process.env.R2_PUBLIC_BASE_URL || "").replace(/\/+$/, "")
+const withMediaBase = (value) => {
+  if (!mediaBase) return value
+  if (typeof value === "string") return value.startsWith("/media/") ? `${mediaBase}${value}` : value
+  if (Array.isArray(value)) return value.map(withMediaBase)
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withMediaBase(item)]))
+  }
+  return value
+}
+
 app.get("/api/projects", (_request, response) => {
   response.setHeader("Cache-Control", "no-store")
-  response.json({ projects: readProjects() })
+  response.json({ projects: withMediaBase(readProjects()) })
 })
 
 app.get("/api/site", (_request, response) => {
   response.setHeader("Cache-Control", "no-store")
-  response.json({ site: readSite() })
+  response.json({ site: withMediaBase(readSite()) })
 })
 
 app.put("/api/site", requireAdmin, (request, response) => {
@@ -345,7 +365,8 @@ app.put("/api/site", requireAdmin, (request, response) => {
 app.put("/api/site/home-media", requireAdmin, homeMediaUpload, (request, response) => {
   const files = request.files || {}
   try {
-    if (!files.baseImage?.[0] && !files.revealImage?.[0]) {
+    const replacements = Object.entries(homeMediaNames).filter(([key]) => files[key]?.[0])
+    if (replacements.length === 0) {
       response.status(400).json({ error: "请至少选择一张首页图片" })
       return
     }
@@ -353,14 +374,11 @@ app.put("/api/site/home-media", requireAdmin, homeMediaUpload, (request, respons
     const site = readSite()
     const homeRoot = path.join(uploadsRoot, "site-home")
     const currentHome = site.home && typeof site.home === "object" ? site.home : {}
-    site.home = {
-      ...currentHome,
-      baseImage: files.baseImage?.[0]
-        ? moveUploadedFile(files.baseImage[0], homeRoot, "site-home", "base", ".png")
-        : currentHome.baseImage,
-      revealImage: files.revealImage?.[0]
-        ? moveUploadedFile(files.revealImage[0], homeRoot, "site-home", "reveal", ".png")
-        : currentHome.revealImage,
+    site.home = { ...currentHome }
+    for (const [key, filename] of replacements) {
+      const src = moveUploadedFile(files[key][0], homeRoot, "site-home", filename, ".png")
+      // Local uploads use stable filenames and a one-day cache; each new plate needs a fresh URL.
+      site.home[key] = key === "baseImage" || key === "revealImage" ? src : `${src}?v=${randomBytes(6).toString("hex")}`
     }
     writeSite(site)
     response.json({ site })
@@ -540,7 +558,7 @@ const localAddresses = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"])
 const localHostnames = new Set(["localhost", "127.0.0.1", "[::1]"])
 const promptLibraryPolicy = [
   "default-src 'none'",
-  "script-src 'self' 'sha256-deOAVVwBZ0LLSUzjSHl5hr/cFaWfbLzJDy/aVU2VrdY='",
+  "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "base-uri 'none'",
