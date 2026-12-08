@@ -83,3 +83,21 @@ git push origin main
 
 Vercel 控制台 → Deployments → 选上一个成功的部署 → Promote to Production。
 R2 里的数据不受影响。
+
+## 提示词库（/prompts）
+
+提示词库是一个独立的静态站点，源码在 `local-content/prompt-library/`（该目录被 `.gitignore` 忽略，只用于本地）。
+线上由 iframe 加载 `/prompt-library/index.html`，因此**部署版本必须放在 `public/prompt-library/`**。
+
+更新流程：
+
+```powershell
+# 1. 用最新的本地库覆盖部署副本
+robocopy local-content\prompt-library public\prompt-library /MIR
+# 2. 提交并推送
+git add -f public/prompt-library
+git commit -m "Update prompt library"
+git push origin main
+```
+
+> 如果只改了 `local-content` 而没有同步到 `public`，线上不会变化——2026-12 之前线上一直是 404，就是因为它从没进过仓库。
