@@ -311,5 +311,16 @@
     if (detailItem) renderBody();
   };
   if (window.PROMPT_LIBRARY_DETAILS) window.PROMPT_LIBRARY_APPLY_DETAILS(window.PROMPT_LIBRARY_DETAILS);
+  // Details arrive after the first paint so the index gets the whole pipe.
+  const loadDetails = () => {
+    if (window.PROMPT_LIBRARY_DETAILS) { window.PROMPT_LIBRARY_APPLY_DETAILS(window.PROMPT_LIBRARY_DETAILS); return; }
+    const script = document.createElement('script');
+    script.src = 'library-details.js';
+    script.defer = true;
+    script.onload = () => { if (window.PROMPT_LIBRARY_DETAILS) window.PROMPT_LIBRARY_APPLY_DETAILS(window.PROMPT_LIBRARY_DETAILS); };
+    document.body.appendChild(script);
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(loadDetails, { timeout: 1200 });
+  else setTimeout(loadDetails, 400);
   window.PROMPT_ATLAS_READY = true;
 })();
