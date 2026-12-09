@@ -63,7 +63,8 @@
   const expandedDomains = new Set();
   const expandedGroups = new Set();
   let results = [], detailItem = null, bodyMode = 'preview', bodyVersion = 'complete', detailTrigger = null, toastTimer, searchTimer, treeTimer;
-  const searchIndex = new Map(library.prompts.map(item => [item.id, normalize([item.title,item.summary,item.body,item.baseBody||'',...item.tags,categoryMap.get(item.category).original,categoryMap.get(item.category).label,groupMap.get(item.group).label,domainMap.get(item.domain).label].join(' '))]));
+  let searchIndex = new Map(library.prompts.map(item => [item.id, normalize([item.title,item.summary,item.body,item.baseBody||'',...item.tags,categoryMap.get(item.category).original,categoryMap.get(item.category).label,groupMap.get(item.group).label,domainMap.get(item.domain).label].join(' '))]));
+  function rebuildSearchIndex() {searchIndex = new Map(library.prompts.map(item => [item.id, normalize([item.title,item.summary,item.body,item.baseBody||'',...item.tags,categoryMap.get(item.category).original,categoryMap.get(item.category).label,groupMap.get(item.group).label,domainMap.get(item.domain).label].join(' '))]));}
   const originalOrder = new Map(library.prompts.map((item,index)=>[item.id,index]));
 
   function toast(message) { $('#toast-message').textContent=message;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2600); }
@@ -295,5 +296,20 @@
   document.addEventListener('keydown',event=>{if(event.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)&&!event.target.isContentEditable&&!detailDialog.open){event.preventDefault();$('#library-search').focus();}if(event.key==='Escape')closeSidebar();});
   window.addEventListener('hashchange',()=>{const id=readRoute();render(false);if(id&&promptMap.has(id))openDetail(id,true);else if(detailDialog.open)closeDetail();});
   const initialPrompt=readRoute();hydrateIcons();syncTheme();syncSidebarAvailability();render(false);if(initialPrompt&&promptMap.has(initialPrompt))openDetail(initialPrompt,true);
+  window.PROMPT_LIBRARY_APPLY_DETAILS = details => {
+    if (!details || typeof details !== 'object') return;
+    let changed = false;
+    for (const id of Object.keys(details)) {
+      const item = promptMap.get(id);
+      if (!item) continue;
+      Object.assign(item, details[id]);
+      changed = true;
+    }
+    if (!changed) return;
+    rebuildSearchIndex();
+    render(false);
+    if (detailItem) renderBody();
+  };
+  if (window.PROMPT_LIBRARY_DETAILS) window.PROMPT_LIBRARY_APPLY_DETAILS(window.PROMPT_LIBRARY_DETAILS);
   window.PROMPT_ATLAS_READY = true;
 })();
